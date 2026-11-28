@@ -1,0 +1,623 @@
+<title>Родовое солнце</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap">
+<style>
+/* Layout: the page is a gallery of the paintings the family chose — sequin rainbow, woman of light, an antique family tree,
+   sun, spiral, sequin heart. Text lives on dark velvet between them; the family's names are hung on the painted tree. */
+:root{
+  --velvet:#0d1030; --velvet-2:#171c4d; --gold:#f2b53a; --gold-2:#ffdc85; --amber:#ef8a2a; --flame:#d6362c; --rose:#e2507f;
+  --ivory:#f7eed8; --ivory-2:#ead9b2; --ink:#fff5e2; --ink-soft:#e6d8c0; --ink-dark:#3b2414; --muted-dark:#7a5a3c;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Lora",Georgia,"Times New Roman",serif;
+  --script:"Marck Script","Segoe Script","Brush Script MT",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--velvet)}
+body{margin:0;color:var(--ink);font:400 1.06rem/1.75 var(--body);overflow-x:hidden}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--gold-2)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+.gold-text{background:linear-gradient(180deg,#fff4c8 5%,var(--gold) 55%,#b86a14);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- hero: sequin rainbow painting with mom's portrait in the heart ---- */
+.hero{position:relative;height:clamp(560px,86vh,880px);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,48,.15) 0%,rgba(13,16,48,0) 30%,rgba(13,16,48,0) 60%,rgba(13,16,48,.92) 94%,var(--velvet))}
+#glitter{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.portrait{position:absolute;left:54%;top:52%;z-index:2;width:clamp(150px,24vw,250px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%;display:block;position:relative;z-index:1;
+  box-shadow:0 0 0 5px #ffd979,0 0 0 9px #c2731a,0 0 0 13px rgba(255,217,121,.6),0 0 60px 18px rgba(255,200,90,.65)}
+.portrait::before{content:"";position:absolute;inset:-28px;border-radius:50%;z-index:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,230,140,.95) 0 2.2deg,transparent 2.2deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 69%,transparent 71%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 69%,transparent 71%);
+  animation:spin 60s linear infinite}
+.portrait::after{content:"";position:absolute;inset:-12%;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(255,230,150,.55),rgba(255,180,60,0) 70%);animation:glow 5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{transform:scale(1.12);opacity:.7}}
+.hero-title{position:absolute;left:0;right:0;bottom:clamp(18px,5vh,48px);z-index:3;text-align:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero-title h1{font-size:clamp(3rem,9vw,6.6rem);line-height:.95;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.hero-title p{font-family:var(--script);font-size:clamp(1.4rem,3.2vw,2.1rem);color:#ffe3ec;margin:6px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+
+/* ---- letter on the painting of light ---- */
+.letter-sec{position:relative;padding-block:40px 20px}
+.letter-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.arch{position:relative;border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 4px var(--gold),0 0 0 10px rgba(242,181,58,.25),0 30px 70px -20px #000}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:breathe 22s ease-in-out infinite alternate;transform-origin:45% 40%}
+.letter{font-family:var(--display)}
+.letter .hi{font-family:var(--script);font-size:clamp(2.2rem,5vw,3.4rem);color:#ffd0dc;line-height:1.1;margin:0 0 14px;text-shadow:0 0 22px rgba(226,80,127,.5)}
+.letter p{font-size:clamp(1.45rem,3vw,2rem);line-height:1.35;font-weight:500;margin:0 0 14px;color:var(--ink)}
+.letter .sign{font-family:var(--script);font-size:1.9rem;color:var(--gold-2);margin-top:18px}
+
+/* ---- section heads ---- */
+section{position:relative}
+.section-head{text-align:center;margin:0 auto 26px;max-width:720px}
+.section-head .eyebrow{font:600 .8rem/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.section-head h2{font-size:clamp(2.3rem,5.5vw,3.8rem);margin:4px 0 8px}
+.section-head p{margin:0 auto;color:var(--ink-soft);max-width:58ch}
+.ornament{display:block;width:220px;height:22px;margin:56px auto 40px;opacity:.9}
+
+/* ---- painted tree ---- */
+.tree-frame{position:relative;max-width:980px;margin:0 auto;border-radius:10px;padding:14px;
+  background:linear-gradient(135deg,#f7d57a,#a8691d 25%,#f3cd6c 50%,#94591a 75%,#f0c868);box-shadow:0 40px 90px -30px #000}
+.tree-frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(80,40,5,.6);border-radius:6px;pointer-events:none}
+.tree-scroll{overflow-x:auto;overflow-y:hidden;border-radius:4px;-webkit-overflow-scrolling:touch;background:#8ea0cc}
+#tree{display:block;width:100%;min-width:760px;height:auto}
+.med{cursor:pointer}
+.med .face{transition:transform .25s ease;transform-box:fill-box;transform-origin:center}
+.med:hover .face,.med:focus-visible .face{transform:scale(1.18)}
+.thread{fill:none;stroke:#ffd36b;stroke-width:1.1;opacity:.85;filter:url(#threadglow)}
+.spark{fill:none;stroke:#fff6d0;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 60;animation:run 3.2s linear infinite;filter:url(#threadglow)}
+@keyframes run{to{stroke-dashoffset:-63}}
+.tree-hint{text-align:center;color:var(--ink-soft);font-size:.95rem;margin:14px auto 0;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:8px;font-size:.88rem;color:var(--ink-soft)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* dad's branch */
+.branch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px;align-items:center;margin-top:44px}
+.branch .round{border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 4px var(--gold),0 0 0 10px rgba(242,181,58,.2),0 30px 60px -20px #000}
+.branch .round img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:breathe 24s ease-in-out infinite alternate}
+.chips-gen{margin:0 0 14px}
+.chips-gen b{display:block;font:600 .76rem/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 1.25rem/1 var(--script);color:var(--ink-dark);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;
+  background:radial-gradient(120% 120% at 40% 30%,#fffaf0,var(--ivory) 60%,var(--ivory-2));box-shadow:0 0 0 2px var(--gold),0 8px 20px -10px #000}
+.chip small{font:400 .72rem/1 var(--body);color:var(--muted-dark);margin-left:6px}
+.chip:hover{transform:translateY(-2px)}
+
+/* ---- painting bands ---- */
+.band-art{position:relative;height:clamp(260px,42vw,460px);overflow:hidden;margin:60px 0 34px}
+.band-art img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.band-art::before,.band-art::after{content:"";position:absolute;left:0;right:0;height:38%;z-index:1}
+.band-art::before{top:0;background:linear-gradient(var(--velvet),rgba(13,16,48,0))}
+.band-art::after{bottom:0;background:linear-gradient(rgba(13,16,48,0),var(--velvet))}
+.band-art .over{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band-art .over h2{font-size:clamp(2.6rem,7vw,5rem);filter:drop-shadow(0 4px 20px rgba(0,0,0,.85))}
+.band-art .over .eyebrow{font:600 .82rem/1.4 var(--body);letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000}
+
+/* ---- feats ---- */
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.feat{border-radius:22px;padding:26px;min-width:0;background:linear-gradient(160deg,rgba(60,40,120,.45),rgba(13,16,48,.9));box-shadow:inset 0 0 0 1.5px rgba(242,181,58,.55),0 24px 60px -30px #000}
+.feat.big{grid-column:1/-1}
+.feat .who{font:600 .78rem/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.feat h3{font-size:1.9rem;line-height:1.15;color:var(--ivory);margin:6px 0 8px}
+.feat p{margin:0 0 10px;color:var(--ink-soft)}
+.feat .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:14px}
+.feat .yr{font-family:var(--display);font-size:2.6rem;line-height:1}
+.feat .aw{font-weight:600;color:var(--ivory);margin:4px 0 6px}
+.feat blockquote{margin:14px 0;font-family:var(--script);font-size:1.75rem;line-height:1.25;color:#ffd0a6}
+.feat .src{font-size:.85rem;color:#b9c0e6}
+.awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.awards span{font-size:.85rem;padding:6px 11px;border-radius:999px;background:rgba(242,181,58,.14);box-shadow:inset 0 0 0 1px rgba(242,181,58,.45);color:var(--gold-2)}
+
+/* ---- archival documents ---- */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 22px}
+.doc{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;color:var(--ink-soft);font:inherit}
+.doc .sheet{position:relative;aspect-ratio:5/7;overflow:hidden;border-radius:3px;background:#d9cba6;box-shadow:0 18px 40px -16px #000,0 0 0 1px rgba(0,0,0,.25);transition:transform .3s ease}
+.doc:nth-child(odd) .sheet{transform:rotate(-1.4deg)}.doc:nth-child(even) .sheet{transform:rotate(1.1deg)}
+.doc:hover .sheet,.doc:focus-visible .sheet{transform:rotate(0) translateY(-6px) scale(1.03)}
+.doc .sheet img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:sepia(.25) contrast(1.05)}
+.doc .sheet::after{content:"";position:absolute;top:-6px;left:50%;width:46px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(242,181,58,.55);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.doc b{display:block;margin-top:12px;font-family:var(--display);font-size:1.25rem;line-height:1.2;color:var(--ivory)}
+.doc small{display:block;font-size:.8rem;color:#b9c0e6;margin-top:2px}
+.card .docthumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.card .docthumbs button{border:0;padding:0;background:none;cursor:zoom-in;width:74px}
+.card .docthumbs img{width:74px;height:100px;object-fit:cover;object-position:50% 0;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.35);filter:sepia(.2)}
+.card .docthumbs span{display:block;font-size:.7rem;color:var(--muted-dark);line-height:1.2;margin-top:3px}
+
+/* ---- stories ---- */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.story{position:relative;border-radius:20px;padding:26px 24px;min-width:0;color:var(--ink-dark);
+  background:radial-gradient(130% 90% at 50% 0%,#fffaee,var(--ivory) 60%,var(--ivory-2));box-shadow:0 0 0 2px var(--gold),0 24px 60px -30px #000}
+.story::before{content:"";position:absolute;inset:8px;border-radius:14px;border:1.5px dashed rgba(190,120,40,.5);pointer-events:none}
+.story.wide{grid-column:span 2}
+.story .who{font:600 .76rem/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--flame)}
+.story h3{font-size:1.7rem;line-height:1.15;margin:6px 0 10px;color:#3a1d05}
+.story p{margin:0 0 10px}
+.story .note{font-family:var(--script);font-size:1.5rem;line-height:1.2;color:#c0284f}
+.story .src{font-size:.84rem;color:var(--muted-dark)}
+
+/* ---- timeline with spiral ---- */
+.time{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.spiral{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 4px var(--gold),0 0 0 10px rgba(242,181,58,.2),0 0 80px rgba(255,190,90,.35)}
+.spiral img{width:100%;height:100%;object-fit:cover;animation:breathe 18s ease-in-out infinite alternate}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--gold),var(--rose),var(--gold));border-radius:3px;opacity:.8}
+.tl li{position:relative;padding:4px 0 16px}
+.tl li::before{content:"";position:absolute;left:-28px;top:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3bf,var(--gold) 45%,var(--amber));box-shadow:0 0 14px rgba(242,181,58,.9)}
+.tl .y{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;display:block}
+.tl .t{color:var(--ink-soft)}
+
+/* ---- places ---- */
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.place{border-radius:18px;padding:18px;background:rgba(23,28,77,.75);box-shadow:inset 0 0 0 1px rgba(242,181,58,.4);min-width:0}
+.place h3{font-size:1.4rem;color:var(--gold-2)}
+.place p{margin:4px 0 0;font-size:.95rem;color:var(--ink-soft)}
+
+/* ---- album ---- */
+.album{columns:4 220px;column-gap:18px}
+.album button{display:block;width:100%;margin:0 0 18px;padding:10px 10px 6px;border:0;border-radius:6px;cursor:zoom-in;break-inside:avoid;
+  background:linear-gradient(135deg,#f9d77e,#c8892a 40%,#f6cf6e 60%,#a8701f);box-shadow:0 14px 30px -14px #000;transition:transform .3s ease}
+.album button:hover{transform:translateY(-4px) rotate(0deg)!important}
+.album button:nth-child(3n){transform:rotate(-1.2deg)}.album button:nth-child(4n+1){transform:rotate(.9deg)}
+.album img{display:block;width:100%;height:auto;filter:sepia(.18)}
+.album span{display:block;font-family:var(--script);font-size:1.2rem;color:#3a1d05;padding-top:3px;text-align:center}
+
+.scheme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.scheme img{width:100%;border-radius:8px;transform:rotate(-1.5deg);border:8px solid var(--ivory);box-shadow:0 20px 50px -20px #000}
+.scheme p{color:var(--ink-soft)}
+.planets{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px}
+.planets li{display:flex;gap:12px;align-items:baseline}
+.planets b{font-family:var(--script);font-weight:400;font-size:1.5rem;color:var(--gold-2);min-width:7rem}
+.next{max-width:820px;margin:0 auto;color:var(--ink-soft)}
+.next li{margin-bottom:8px}
+
+/* ---- footer heart ---- */
+.finale{position:relative;height:clamp(320px,50vw,520px);overflow:hidden;margin-top:60px}
+.finale img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:breathe 20s ease-in-out infinite alternate}
+.finale::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--velvet),rgba(13,16,48,.1) 40%,rgba(13,16,48,.55))}
+.finale .sig{position:absolute;left:0;right:0;bottom:12%;z-index:2;text-align:center;font-family:var(--script);font-size:clamp(2.2rem,6vw,3.6rem);color:#fff;text-shadow:0 0 24px rgba(226,80,127,.9),0 2px 8px #000}
+
+/* ---- modal & lightbox ---- */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(6,8,26,.75);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.veil[hidden]{display:none}
+.card{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;color:var(--ink-dark);border-radius:22px;padding:34px 30px 26px;
+  background:radial-gradient(120% 80% at 50% 0%,#fffaf0,var(--ivory) 45%,var(--ivory-2));box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(242,181,58,.25),0 30px 80px rgba(0,0,0,.6)}
+.card::before{content:"";position:absolute;inset:10px;border-radius:15px;border:1.5px dashed rgba(190,120,40,.55);pointer-events:none}
+.card .close{position:absolute;top:12px;right:12px;font:600 .9rem/1 var(--body);border:0;border-radius:999px;padding:10px 14px;background:var(--ink-dark);color:var(--ivory);cursor:pointer;z-index:2}
+.card .gen{font:600 .76rem/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--flame)}
+.card h3{font-size:2.05rem;line-height:1.1;margin:4px 0 2px;color:#3a1d05;padding-right:70px}
+.card .alt{color:var(--muted-dark);font-style:italic;margin:0 0 8px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0}
+.card dt{color:var(--muted-dark)}.card dd{margin:0}
+.card a{color:#a8202f;font-weight:600}
+.card ul{margin:10px 0 0;padding-left:1.1em}
+.card .quote{font-family:var(--script);font-size:1.75rem;line-height:1.2;color:#c0284f;margin:12px 0 4px}
+.card .war{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(214,54,44,.08);box-shadow:inset 0 0 0 1px rgba(214,54,44,.25)}
+.card .war h4{margin:0 0 4px;font:700 1.3rem/1.3 var(--display);color:#7a1d16}
+.card .war p{margin:4px 0}.card .war small{color:var(--muted-dark)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 .78rem/1 var(--body);padding:7px 11px;border-radius:999px;margin-top:12px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.doc,.pill.arch{color:#1d5e3a;background:#dcefe2}.pill.fam{color:#8a4b06;background:#fbe6c2}.pill.q{color:#6b2d6b;background:#f2def2}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rel button{font:400 .92rem/1.2 var(--body);border:1px solid rgba(122,90,60,.4);background:rgba(255,255,255,.5);color:var(--ink-dark);border-radius:10px;padding:7px 10px;cursor:pointer}
+.lightbox{position:fixed;inset:0;background:rgba(5,6,20,.92);display:flex;align-items:center;justify-content:center;z-index:50;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:86vh;border:10px solid #e8c26a;border-radius:4px;cursor:zoom-in}
+.lightbox.zoom{display:block;overflow:auto}
+.lightbox.zoom img{max-width:none;max-height:none;width:min(1800px,220vw);cursor:zoom-out;margin:0 auto;display:block}
+.lightbox button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px);font:600 1rem/1 var(--body);background:var(--ivory);color:#222;border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
+
+@media (max-width:900px){
+  .letter-grid,.branch,.time,.scheme,.feats,.feat .cols{grid-template-columns:minmax(0,1fr)}
+  .arch{max-width:420px;margin:0 auto}.branch .round{max-width:340px;margin:0 auto}
+  .spiral{position:relative;top:auto;max-width:300px;margin:0 auto}
+  .stories{grid-template-columns:minmax(0,1fr)}.story.wide{grid-column:auto}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.places{grid-template-columns:minmax(0,1fr)}.card{padding:30px 20px 22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="page">
+
+<header class="hero">
+  <img class="art" src="art/rainbow.jpg" alt="Бисерная картина: радуга и солнце с сердцем">
+  <canvas id="glitter" aria-hidden="true"></canvas>
+  <div class="portrait"><img src="photos/mama.jpg" alt="Светлана"></div>
+  <div class="hero-title">
+    <h1 class="gold-text">Родовое солнце</h1>
+    <p>для мамы, Светланы</p>
+  </div>
+</header>
+
+<section class="letter-sec">
+  <div class="wrap letter-grid">
+    <div class="arch"><img src="art/light.jpg" alt="Картина: женщина, из сердца которой исходит свет"></div>
+    <div class="letter">
+      <p class="hi">Дорогая мамуля,</p>
+      <p>ты дала нам эту жизнь, и благодаря тебе наш род будет существовать дальше ❤️</p>
+      <p>Сегодня с этой благодарностью давай соединимся и вспомним, кто дал эту жизнь тебе.</p>
+      <p class="sign">Соня, Анжелика и Ева</p>
+    </div>
+  </div>
+</section>
+
+<svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
+
+<section id="tree-section" aria-label="Родовое древо">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Древо жизни</div><h2 class="gold-text">Корни и ветви</h2><p>У ствола — ты. Выше по веткам твои родители, бабушки, дедушки и прадеды. Слева род папы, Николаенко и Соколовых. Справа род мамы, Надточий и Кузнецовых. Нажми на медальон, чтобы узнать о человеке.</p></div>
+    <div class="tree-frame"><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 0 564 773" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
+    <p class="tree-hint">Золотые нити связывают детей и родителей. Чистые овалы — те, кого ещё предстоит найти.</p>
+    <div class="legend"><span><i style="background:#2f8f5b"></i>подтверждено документами</span><span><i style="background:#e7a13a"></i>со слов семьи</span><span><i style="background:#b07ab0"></i>прочитано неуверенно</span></div>
+
+    <div class="branch">
+      <div class="round"><img src="art/tree-of-life.jpg" alt="Картина: древо жизни, тянущееся к Земле и солнцу"></div>
+      <div>
+        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Вторая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род папы</h2><p style="margin:0">Тельновы, Лаптевы и Марченко. Эта ветвь — у Сони, Анжелики и Евы.</p></div>
+        <div id="dad-branch"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-art" data-parallax><img src="art/sun.jpg" alt="Картина: солнце над цветущей землёй и рекой"><div class="over"><div><div class="eyebrow">Из наградных листов · ЦАМО</div><h2 class="gold-text">Подвиги</h2></div></div></div>
+
+<section id="feats">
+  <div class="wrap">
+    <div class="section-head"><p>Это не семейная легенда, а слова командиров 1943–1945 годов. Наградные листы хранятся в Центральном архиве Министерства обороны.</p></div>
+    <div class="feats">
+      <article class="feat big">
+        <div class="who">Прадедушка · Николай Евтихиевич Николаенко</div>
+        <h3>Сапёр, который строил переправы под огнём</h3>
+        <p>Родился в 1918 году в селе Терешки на Полтавщине. В армии с ноября 1939-го. Прошёл Западный, Юго-Западный, Степной, 2-й и 1-й Украинский фронты и закончил войну майором.</p>
+        <div class="cols">
+          <div><div class="yr gold-text">1943</div><div class="aw">Орден Красной Звезды</div><p>Старший лейтенант, командир инженерной роты. При наступлении на Харьков его рота под сильным огнём построила переправу для тяжёлой техники через реку Лопань и закончила её в срок.</p></div>
+          <div><div class="yr gold-text">1944</div><div class="aw">Орден Отечественной войны II степени</div><p>Капитан. Под Яссами рота разминировала главный маршрут корпуса от Ясс до Хуши, и на нём не подорвалась ни одна машина. При обороне штаба корпуса она не пропустила к нему ни одного немецкого солдата.</p></div>
+          <div><div class="yr gold-text">1945</div><div class="aw">Орден Красной Звезды</div><p>За март 1945-го в Силезии рота установила более 28 тысяч мин. В ночь с 7 на 8 мая, последнюю ночь войны, она разминировала километр фронта и сняла 800 мин.</p></div>
+        </div>
+        <blockquote>«Боевой командир, знающий своё военное дело, требовательный к себе и к подчинённым»</blockquote>
+        <div class="awards"><span>2 ордена Красной Звезды</span><span>орден Отечественной войны II ст.</span><span>«За оборону Москвы»</span><span>«За боевые заслуги»</span><span>«За победу над Германией»</span></div>
+        <p class="src" style="margin-top:12px">Наградные листы 1943, 1944 и 1945 гг., ЦАМО. <a href="https://podvignaroda.ru/?#id=21384300&tab=navDetailManAward" target="_blank" rel="noopener">1943</a> · <a href="https://podvignaroda.ru/?#id=42463604&tab=navDetailManAward" target="_blank" rel="noopener">1944</a> · <a href="https://podvignaroda.ru/?#id=23385230&tab=navDetailManAward" target="_blank" rel="noopener">1945</a> · <a href="https://pamyat-naroda.ru/heroes/person-hero75157840/" target="_blank" rel="noopener">все документы</a></p>
+      </article>
+      <article class="feat">
+        <div class="who">Прабабушка · Зоя Фоминична</div>
+        <h3>Медсестра в семнадцать лет</h3>
+        <p>Её не хотели брать на фронт, и она подправила год рождения в свидетельстве. Была медсестрой и спасла много жизней. Однажды при бомбёжке её засыпало землёй. Николай заметил торчащий край шинели и вместе с товарищами откопал её живой.</p>
+        <p class="src">По рассказам семьи. В базах документов пока не нашлась: возможно, в бумагах стоит изменённый год рождения.</p>
+      </article>
+      <article class="feat">
+        <div class="who">Дедушка папы · Прокопий Фёдорович Тельнов</div>
+        <h3>Бронебойщик в Заполярье</h3>
+        <p>Родом из деревни Верхний Челдак Омской области, в армии с октября 1941-го. 20 октября 1944 года в бою за высоту у посёлка Никель его расчёт противотанкового ружья под артобстрелом первым шёл вперёд. Точным выстрелом он подавил огневую точку и обеспечил взводу успех атаки.</p>
+        <div class="awards"><span>«За отвагу»</span><span>«За оборону Советского Заполярья»</span><span>«За победу над Германией»</span></div>
+        <p class="src" style="margin-top:12px"><a href="https://podvignaroda.ru/?#id=42989164&tab=navDetailManAward" target="_blank" rel="noopener">Наградной лист от 18.11.1944</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="docs" style="margin-top:56px">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Подлинники · ЦАМО</div><h2 class="gold-text">Документы</h2><p>Сканы наградных листов и приказов из Центрального архива Министерства обороны. Нажми на лист, чтобы прочитать почерк командиров.</p></div>
+    <div class="docs" id="docs-grid"></div>
+  </div>
+</section>
+
+<div class="band-art" data-parallax><img src="art/heart.jpg" alt="Бисерная картина: сердце в лучах"><div class="over"><div><div class="eyebrow">Из уст в уста</div><h2 class="gold-text">Истории рода</h2></div></div></div>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="stories">
+      <article class="story wide">
+        <div class="who">Николай и Зоя</div>
+        <h3>Шинель из-под земли</h3>
+        <p>Они встретились на войне. Зою засыпало при бомбёжке, а Николай увидел край шинели и откопал её. Она осталась с их частью, и они полюбили друг друга.</p>
+        <p>Николай всю жизнь вёл дневник и записывал всё. Строгий и чёткий, он был добрым и справедливым. Зоя после войны стала председателем совета жён офицеров: её слушались и уважали.</p>
+        <p class="note">Николай ушёл 9 мая 2005 года, в День Победы.</p>
+      </article>
+      <article class="story">
+        <div class="who">Фома и Татьяна Соколовы</div>
+        <h3>Венчание 1902 года</h3>
+        <p>Фома вырос в семье старообрядцев и за год до свадьбы перешёл в православие. В январе 1902 года он обвенчался с Татьяной Кузнецовой из села Закомалдино. В 1930-е семья переехала из Казахстана в Челябинск.</p>
+        <p class="src">Запись о браке нашли родные в метрических книгах.</p>
+      </article>
+      <article class="story">
+        <div class="who">Комаровы из Кислого</div>
+        <h3>Двести шестьдесят лет</h3>
+        <p>Самый ранний известный предок — Иван Саввич Комаров, родился около 1760 года в селе Кислом за Уралом. Через Михаила, Кузьму и Агафью его род доходит до Татьяны, а от неё — до Зои.</p>
+        <p class="src">Сегодня это село Кислянское Курганской области.</p>
+      </article>
+      <article class="story">
+        <div class="who">Вера Васильевна</div>
+        <h3>Всю войну у станка</h3>
+        <p>Вера, урождённая Кузнецова, всю войну проработала в тылу на омском заводе имени Баранова. Потом одна растила троих детей и работала на трёх работах.</p>
+        <p class="note">Тихая, но сильная</p>
+      </article>
+      <article class="story">
+        <div class="who">Марченко и Тельновы</div>
+        <h3>Песни, гости и медали</h3>
+        <p>Александр Дмитриевич Марченко любил гостей, спорт, рыбалку, песни и танцы. Федосия Тимофеевна, белоруска, выросла без матери и в бедности. Анна Андриановна Тельнова была доброй, строгой и справедливой.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
+
+<section id="timeline">
+  <div class="wrap time">
+    <div><div class="spiral"><img src="art/spiral.jpg" alt="Картина: женщина и спираль света у дерева"></div></div>
+    <div>
+      <div class="section-head" style="text-align:left;margin:0 0 18px"><div class="eyebrow">Спираль времени</div><h2 class="gold-text">Хронология</h2></div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div>
+</section>
+
+<svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
+
+<section id="places">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">География</div><h2 class="gold-text">Земли рода</h2></div>
+    <div class="places">
+      <div class="place"><h3>Кислое и Закомалдино</h3><p>Курганская область, до революции Челябинский уезд. Здесь с 1760 года жили Комаровы, Кузнецовы, Поповы и Соколовы.</p></div>
+      <div class="place"><h3>Сандыктау</h3><p>Акмолинская область, Казахстан. Здесь в 1925 году родилась Зоя.</p></div>
+      <div class="place"><h3>Челябинск</h3><p>Сюда в 1930-е переехали Фома и Татьяна Соколовы.</p></div>
+      <div class="place"><h3>Терешки</h3><p>Полтавский район. Родина Николая, 1918 год.</p></div>
+      <div class="place"><h3>Омская область</h3><p>Ольгино, Горьковский район, Верхний Челдак, завод имени Баранова.</p></div>
+      <div class="place"><h3>Фронтовые дороги</h3><p>Харьков, Яссы, Силезия, Заполярье.</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
+
+<section id="scheme">
+  <div class="wrap scheme">
+    <figure style="margin:0"><img src="photos/scheme.jpg" alt="Родовая схема-солнце, нарисованная от руки на миллиметровой бумаге"></figure>
+    <div>
+      <div class="section-head" style="text-align:left;margin-bottom:8px"><div class="eyebrow">С чего всё началось</div><h2 class="gold-text">Твоё солнце</h2></div>
+      <p>Этот сайт вырос из твоей схемы на миллиметровке, где каждое поколение — своя планета:</p>
+      <ul class="planets">
+        <li><b>Солнце</b><span>ты</span></li><li><b>Луна</b><span>мама и папа</span></li><li><b>Меркурий</b><span>бабушки и дедушки</span></li>
+        <li><b>Венера</b><span>прадеды, 8 человек</span></li><li><b>Марс</b><span>прапрадеды, 16 человек</span></li><li><b>Юпитер · Сатурн</b><span>те, кто ещё дальше</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
+
+<section id="album">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Семейный альбом</div><h2 class="gold-text">Лица</h2><p>Нажми на фото, чтобы рассмотреть. Подписи появятся, когда родные подскажут, кто на снимках.</p></div>
+    <div class="album" id="album-grid"></div>
+    <div class="section-head" style="margin-top:40px"><div class="eyebrow">Продолжение следует</div></div>
+    <ul class="next">
+      <li>Документы Зои Фоминичны. Стоит искать с годом рождения 1923–1924, под фамилиями Соколова и Николаенко.</li>
+      <li>Метрические книги Челябинского уезда: родители Фомы и Татьяны и ещё глубже.</li>
+      <li>Дневники Николая Евтихиевича. Может быть, они ещё хранятся у кого-то из родных.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="finale"><img src="art/heart.jpg" alt="" aria-hidden="true"><div class="sig">Пока помним — живы</div></div>
+</div>
+
+<div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title" id="card"></div></div>
+<div class="lightbox" id="lb" hidden><button type="button" id="lb-close">Закрыть</button><img id="lb-img" alt=""></div>
+
+<script>
+// st: doc = military archive documents; arch = metric-book finds by relatives; fam = family memory/notes; q = uncertain reading
+const P={
+  svetlana:{n:"Светлана",s:"Светлана",sex:"f",b:"1972",f:"alexandr",m:"raya",st:"fam",sib:["Ольга — сестра","Женя — брат (имя на схеме читается неуверенно)"],kids:"Соня (1999), Анжелика (2002), Ева (2015)",notes:["Центр этого солнца — ты."]},
+  evgeny:{n:"Евгений Геннадьевич Тельнов",s:"Евгений",sex:"m",b:"1977",f:"gennadiy",m:"galina",st:"fam",sib:["Сергей — брат"],notes:["Папа Сони, Анжелики и Евы."]},
+  alexandr:{n:"Александр Николаевич Николаенко",s:"Александр",sex:"m",d:"18.03.2015",f:"nikolay",m:"zoya",st:"fam",sib:["Таня — сестра","брат, умер в детстве"],notes:["Любил одиночество и природу."]},
+  raya:{n:"Раиса Васильевна",s:"Раиса",sex:"f",f:"vasiliy_n",m:"vera",st:"fam",sib:["Витя — брат","Серёжа — брат","сестра, умерла совсем маленькой"],notes:["Очень разговорчивая, добрая, дружелюбная."]},
+  nikolay:{n:"Николай Евтихиевич Николаенко",s:"Николай",sex:"m",b:"19.12.1918",d:"09.05.2005",place:"с. Терешки, Полтавский район Полтавской области",f:"evtikhiy",m:"ustinya",st:"doc",
+    notes:["В армии с ноября 1939 года; прошёл войну от старшего лейтенанта до майора.","Командир инженерно-сапёрной роты.","Вёл дневник и записывал всё.","Строгий, чёткий, но добрый и справедливый."],quote:"Ушёл 9 мая — в День Победы",
+    war:[["1943 · Орден Красной Звезды","Переправа через реку Лопань под огнём при наступлении на Харьков.","https://podvignaroda.ru/?#id=21384300&tab=navDetailManAward"],
+         ["1944 · Орден Отечественной войны II степени","Разминирование маршрута Яссы — Хуши и оборона штаба корпуса.","https://podvignaroda.ru/?#id=42463604&tab=navDetailManAward"],
+         ["1945 · Орден Красной Звезды","28 тысяч мин в Силезии и 800 мин, снятых в последнюю ночь войны.","https://podvignaroda.ru/?#id=23385230&tab=navDetailManAward"]],
+    docnote:"В документах дата рождения указана как 18.11.1918 или 25.12.1918; в семье помнят 19.12.1918."},
+  zoya:{n:"Зоя Фоминична Николаенко",s:"Зоя",alt:"урождённая Соколова",sex:"f",b:"10.03.1925",d:"06.02.2006",place:"Сандыктау, Акмолинская область (Казахстан)",f:"foma",m:"tatyana",st:"fam",notes:["Ушла на фронт в 17 лет, подправив год рождения.","Медсестра, спасла много жизней.","Председатель совета жён офицеров."],quote:"Лидер, которого все уважали"},
+  vasiliy_n:{n:"Василий Фёдорович Надточий",s:"Василий",alt:"позже взял фамилию Свердлов",sex:"m",b:"12.11.1923",d:"16.05.2009",place:"Горьковский район Омской области",f:"fedor_n",m:null,st:"fam",sib:["Мария — сестра"],notes:["Отчество в записях: Фёдорович или Федотович.","Шёл по партийной линии."]},
+  vera:{n:"Вера Васильевна",s:"Вера",alt:"урождённая Кузнецова; в записках также Свердлова и Левенец",sex:"f",b:"03.11.1924",d:"20.03.2014",f:"vasiliy_k",m:"evdokiya",st:"fam",sib:["Владимир — брат"],notes:["Всю войну работала в тылу на омском заводе имени Баранова.","Одна растила троих детей, работала на трёх работах."],quote:"Тихая, но сильная"},
+  evtikhiy:{n:"Евтихий Николаенко",s:"Евтихий",sex:"m",st:"fam",notes:["Отчество Николая — Евтихиевич — подтверждено военными документами."]},
+  ustinya:{n:"Устинья Яковлевна",s:"Устинья",sex:"f",f:"yakov",st:"fam"},
+  yakov:{n:"Яков",s:"Яков",sex:"m",st:"fam"},
+  foma:{n:"Фома Алексеевич Соколов",s:"Фома",sex:"m",f:"aleksey",m:"fedora",st:"arch",notes:["Из семьи старообрядцев, за год до брака перешёл в православие.","Венчался с Татьяной в январе 1902 года.","В 1930-е переехал с семьёй из Казахстана в Челябинск."]},
+  tatyana:{n:"Татьяна Николаевна Соколова",s:"Татьяна",alt:"урождённая Кузнецова",sex:"f",place:"с. Закомалдино (Курганская область)",f:"nikolay_k",m:"agafya",st:"arch",notes:["Брак с Фомой — январь 1902 года."]},
+  fedor_n:{n:"Фёдор (Федот) Надточий",s:"Фёдор",sex:"m",st:"fam"},
+  vasiliy_k:{n:"Василий Иванович Кузнецов",s:"Василий",sex:"m",b:"1896",place:"с. Ольгино, Москаленский район Омской области",f:"ivan_k",m:null,st:"fam"},
+  evdokiya:{n:"Евдокия Ильинична Кузнецова",s:"Евдокия",sex:"f",f:"ilya",st:"fam"},
+  ivan_k:{n:"Иван Кузнецов",s:"Иван",sex:"m",st:"fam"},
+  ilya:{n:"Илья",s:"Илья",sex:"m",st:"fam"},
+  aleksey:{n:"Алексей Александрович Соколов",s:"Алексей",sex:"m",b:"1851",f:"aleksandr_s",m:"darya",st:"arch"},
+  fedora:{n:"Федора Фёдоровна Соколова",s:"Федора",alt:"урождённая Попова",sex:"f",b:"1850",place:"с. Закомалдино",f:"fedor_p",m:"ekaterina",st:"arch"},
+  nikolay_k:{n:"Николай Максимович Кузнецов",s:"Николай",sex:"m",st:"arch"},
+  agafya:{n:"Агафья Кузьминична Кузнецова",s:"Агафья",alt:"урождённая Комарова",sex:"f",b:"1865",place:"с. Кислое (Кислянское)",f:"kuzma",m:"anna_f",st:"arch"},
+  aleksandr_s:{n:"Александр Иванович Соколов",s:"Александр",sex:"m",b:"около 1808",st:"q",notes:["Год на схеме читается неуверенно: 1808 или 1831."]},
+  darya:{n:"Дарья Егоровна Соколова",s:"Дарья",alt:"урождённая Русина",sex:"f",b:"1810",st:"arch"},
+  fedor_p:{n:"Фёдор Лукич Попов",s:"Фёдор",sex:"m",b:"1819",st:"arch"},
+  ekaterina:{n:"Екатерина Леонтьевна Попова",s:"Екатерина",sex:"f",b:"1819",st:"arch"},
+  kuzma:{n:"Кузьма Михайлович Комаров",s:"Кузьма",sex:"m",b:"1822",d:"1882",place:"с. Кислое",f:"mikhail",m:null,st:"arch"},
+  anna_f:{n:"Анна Фёдоровна Комарова",s:"Анна",sex:"f",b:"1833",st:"arch"},
+  mikhail:{n:"Михаил Иванович Комаров",s:"Михаил",sex:"m",b:"1797",f:"ivan_s",m:"anna_t",st:"arch"},
+  ivan_s:{n:"Иван Саввич Комаров",s:"Иван",sex:"m",b:"1760",d:"после 1818",place:"с. Кислое",st:"arch",quote:"Самый ранний известный предок"},
+  anna_t:{n:"Анна Трифоновна Комарова",s:"Анна",sex:"f",b:"около 1770",d:"после 1816",place:"с. Кислое",st:"arch"},
+  gennadiy:{n:"Геннадий Прокопьевич Тельнов",s:"Геннадий",sex:"m",b:"1953",f:"prokopiy",m:"anna_l",st:"fam",sib:["Людмила — 1951","Миша — 1958","Валентина — 1963"]},
+  galina:{n:"Галина Александровна",s:"Галина",alt:"урождённая Марченко",sex:"f",f:"alexandr_m",m:"fedosia",st:"fam",sib:["Люда — 1959–2006","Толик — брат"]},
+  prokopiy:{n:"Прокопий Фёдорович Тельнов",s:"Прокопий",sex:"m",b:"01.04.1922",d:"12.01.2002",place:"д. Верхний Челдак, Крутинский район Омской области",f:"fedor_t",st:"doc",
+    notes:["В армии с октября 1941 года, ефрейтор 69-й морской стрелковой бригады.","Неразговорчивый, очень спокойный."],
+    war:[["1944 · Медаль «За отвагу»","Бой за высоту у посёлка Никель: точным огнём из противотанкового ружья подавил огневую точку.","https://podvignaroda.ru/?#id=42989164&tab=navDetailManAward"],["Медаль «За оборону Советского Заполярья»","","https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie1534640590/"]]},
+  anna_l:{n:"Анна Андриановна Тельнова",s:"Анна",alt:"урождённая Лаптева",sex:"f",b:"21.09.1924",d:"22.11.2006",place:"Шипуново (?), Омская область",f:"andrian",st:"fam",sib:["Вася — старший брат"],notes:["Добрая, но строгая, справедливая."]},
+  alexandr_m:{n:"Александр Дмитриевич Марченко",s:"Александр",sex:"m",b:"29.08.1933",d:"19.12.1997",place:"Красный Кут",f:"dmitriy",m:"vera_m",st:"fam",notes:["Украинец. Добрый, заботливый, весёлый.","Любил гостей, спорт, рыбалку, танцы и песни."]},
+  fedosia:{n:"Федосия Тимофеевна",s:"Федосия",alt:"Феня; девичья фамилия на схеме — Белуго (?)",sex:"f",b:"24.09.1931",d:"15.05.2007",place:"Новосибирская область",f:"timofey",st:"fam",notes:["Белоруска, рано осталась без матери.","Детство было бедным."]},
+  fedor_t:{n:"Фёдор Тельнов",s:"Фёдор",sex:"m",st:"fam"},
+  andrian:{n:"Андриан Лаптев",s:"Андриан",sex:"m",st:"fam",notes:["Прожил 85 лет."]},
+  dmitriy:{n:"Дмитрий Марченко",s:"Дмитрий",sex:"m",st:"fam",notes:["Погиб на войне."]},
+  vera_m:{n:"Вера Марченко",s:"Вера",sex:"f",st:"fam"},
+  timofey:{n:"Тимофей",s:"Тимофей",sex:"m",st:"fam"}
+};
+const ST={doc:["doc","подтверждено военными документами","#2f8f5b"],arch:["arch","найдено родными в метрических книгах","#2f8f5b"],fam:["fam","со слов семьи и по записям","#e7a13a"],q:["q","прочитано неуверенно, уточнить","#b07ab0"]};
+const GEN=["","родители","бабушки и дедушки","прадеды","прапрадеды","прапрапрадеды","4×пра","5×пра","6×пра"];
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- floating gold dust over the whole page ----------
+(function(){const c=document.getElementById("dust"),x=c.getContext("2d");let W,H,D=[];const r=rng(3);
+  function size(){const dpr=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;D=[];
+    for(let i=0;i<70;i++)D.push({x:r()*W,y:r()*H,s:(r()*1.8+.6)*dpr,v:(r()*.25+.08)*dpr,p:r()*6.28,c:r()<.75?"255,214,120":"255,170,200"})}
+  function frame(t){x.clearRect(0,0,W,H);for(const d of D){d.y-=d.v;d.x+=Math.sin(t*.0005+d.p)*.25;if(d.y<-10){d.y=H+10;d.x=r()*W}
+    const a=.25+.55*Math.abs(Math.sin(t*.001+d.p));const g=x.createRadialGradient(d.x,d.y,0,d.x,d.y,d.s*4);g.addColorStop(0,`rgba(${d.c},${a})`);g.addColorStop(1,`rgba(${d.c},0)`);
+    x.fillStyle=g;x.beginPath();x.arc(d.x,d.y,d.s*4,0,6.283);x.fill()}if(!reduce)requestAnimationFrame(frame)}
+  size();addEventListener("resize",size);requestAnimationFrame(frame)})();
+
+// ---------- sequin glitter over the hero painting ----------
+(function(){const c=document.getElementById("glitter"),x=c.getContext("2d");let W,H,S=[];const r=rng(9);
+  function size(){const dpr=Math.min(2,devicePixelRatio||1);W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;S=[];
+    for(let i=0;i<160;i++)S.push({x:r()*W,y:r()*H*.85,s:(r()*2.2+1)*dpr,p:r()*6.28,v:.6+r()*1.6})}
+  function star(px,py,s,a){x.globalAlpha=a;x.fillStyle="#fff";x.beginPath();x.moveTo(px,py-s*3);x.lineTo(px+s*.5,py-s*.5);x.lineTo(px+s*3,py);x.lineTo(px+s*.5,py+s*.5);x.lineTo(px,py+s*3);x.lineTo(px-s*.5,py+s*.5);x.lineTo(px-s*3,py);x.lineTo(px-s*.5,py-s*.5);x.closePath();x.fill()}
+  function frame(t){x.clearRect(0,0,W,H);for(const s of S){const a=Math.pow(Math.max(0,Math.sin(s.p+t*.0011*s.v)),8);if(a>.02)star(s.x,s.y,s.s,a*.95)}x.globalAlpha=1;if(!reduce)requestAnimationFrame(frame)}
+  size();addEventListener("resize",size);requestAnimationFrame(frame)})();
+
+// ---------- the painted tree with the family's medallions ----------
+// centres of the painted oval plaques, measured on the 564×773 painting (in display px of a 1.5× copy → divided below)
+const OV_L=[[207,277],[265,293],[190,333],[263,347],[205,388],[283,387],[168,405],[228,435],[290,433],[132,473],[185,465],[247,479],[340,470],[382,478],[213,505],[165,530],[253,542],[322,515],[416,527],[180,582],[310,563],[343,575],[388,573],[226,612],[265,627],[316,630],[366,642],[198,698],[255,727],[223,778],[352,790]].map(([a,b])=>[a/1.5,b/1.5]);
+const OV_R=[[489,330],[570,392],[643,432],[690,474],[645,490],[577,505],[495,515],[437,595],[654,553],[592,582],[546,645],[478,637],[623,647],[700,664],[498,695],[593,718],[671,727],[730,730],[498,770],[543,766],[660,782],[624,805]].map(([a,b])=>[a/1.5,b/1.5]);
+const POS={
+  alexandr:[215,478], raya:[365,478],
+  zoya:[150,425], nikolay:[275,425], vasiliy_n:[330,425], vera:[420,425],
+  tatyana:[95,372], foma:[190,372], evtikhiy:[250,372], ustinya:[305,372], fedor_n:[360,372], vasiliy_k:[420,372], evdokiya:[470,372],
+  agafya:[80,318], nikolay_k:[126,318], aleksey:[180,318], fedora:[230,318], yakov:[305,318], ivan_k:[420,318], ilya:[470,318],
+  kuzma:[72,262], anna_f:[118,262], aleksandr_s:[164,262], darya:[210,262], fedor_p:[256,262], ekaterina:[302,262],
+  mikhail:[112,212], ivan_s:[180,175], anna_t:[226,175]
+};
+function drawTree(){
+  const svg=document.getElementById("tree");svg.textContent="";
+  const d=el("defs",{},svg);
+  const f=el("filter",{id:"threadglow",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:1.1,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
+  const iv=el("radialGradient",{id:"iv",cx:"40%",cy:"35%"},d);[["0","#fffdf5"],[".7","#f6ecd4"],["1","#dcc79a"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},iv));
+  const gd=el("linearGradient",{id:"gd",x1:0,y1:0,x2:1,y2:1},d);[["0","#fff0b0"],[".35","#f2b53a"],[".7","#9a6418"],["1","#ffd66b"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},gd));
+  const cp=el("clipPath",{id:"rootclip"},d);el("circle",{cx:287,cy:528,r:24},cp);
+  el("image",{href:"art/tree.jpg",x:0,y:0,width:564,height:773},svg);
+  // re-letter the banner
+  el("path",{id:"banner-path",d:"M150 108 Q 287 150 425 105",fill:"none",stroke:"#e9dfc6","stroke-width":17,"stroke-linecap":"round",opacity:.97},svg);
+  const bt=el("text",{"font-family":"Marck Script,cursive","font-size":15,fill:"#5a3416","text-anchor":"middle",dy:5},svg);const tp=el("textPath",{href:"#banner-path",startOffset:"50%"},bt);tp.textContent="Род Светланы · семь поколений";
+  // the trunk scroll becomes the list of daughters
+  el("rect",{x:268,y:506,width:40,height:196,rx:4,fill:"#ece3cc"},svg);
+  [["Соня","1999"],["Анжелика","2002"],["Ева","2015"]].forEach(([n,y],i)=>{const t=el("text",{x:288,y:572+i*40,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":n.length>5?8.4:10,fill:"#5a1a0e"},svg);t.textContent=n;const t2=el("text",{x:288,y:582+i*40,"text-anchor":"middle","font-family":"Lora,serif","font-size":5.5,fill:"#7a5a3c"},svg);t2.textContent=y});
+  // hand-placed tiers: one row per generation, papa's line on the left, mama's line on the right
+  const pos=Object.assign({svetlana:[287,528]},POS);
+  const order=Object.keys(POS).map(id=>[id,null,childOf(id)]);
+  const near=o=>Object.values(pos).some(q=>Math.abs(q[0]-o[0])<24&&Math.abs(q[1]-o[1])<18);
+  const used=new Set();[["L",OV_L],["R",OV_R]].forEach(([k,l])=>l.forEach((o,i)=>{if(near(o))used.add(k+i)}));
+  // golden threads
+  const th=el("g",{},svg);
+  for(const [id,,child] of order){if(!pos[id])continue;const a=pos[child],b=pos[id];const mx=(a[0]+b[0])/2+(b[0]-a[0])*.1,my=(a[1]+b[1])/2+8;
+    const dpath=`M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`;el("path",{d:dpath,class:"thread"},th);el("path",{d:dpath,class:"spark",style:`animation-delay:${(-Math.random()*3).toFixed(2)}s`},th)}
+  // blank out unused plaques (still to be found)
+  [["L",OV_L],["R",OV_R]].forEach(([k,list])=>list.forEach((o,i)=>{if(!used.has(k+i)){el("ellipse",{cx:o[0],cy:o[1],rx:10.5,ry:13,fill:"#ece3cc",opacity:.96},svg)}}));
+  // medallions
+  const mg=el("g",{},svg);
+  for(const [id] of order){const o=pos[id];if(!o)continue;const p=P[id],st=ST[p.st||"fam"];
+    const g=el("g",{class:"med",tabindex:0,role:"button","aria-label":p.n},mg),face=el("g",{class:"face"},g);
+    el("ellipse",{cx:o[0],cy:o[1],rx:21,ry:15,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.6},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:18.6,ry:12.8,fill:"url(#iv)"},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:16.8,ry:11.2,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.6,"stroke-dasharray":"0.1 2","stroke-linecap":"round"},face);
+    el("circle",{cx:o[0]+16,cy:o[1]-10,r:2.6,fill:st[2],stroke:"#fff","stroke-width":.7},face);
+    const t=el("text",{x:o[0],y:o[1]+1.5,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?6.6:7.8,fill:"#4a1d0c"},face);t.textContent=p.s;
+    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+8,"text-anchor":"middle","font-family":"Lora,serif","font-size":4.4,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
+    g.addEventListener("click",()=>open(id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(id)}})}
+  // the root: Svetlana's portrait on the trunk
+  const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Светлана"},svg),rf=el("g",{class:"face"},rg);
+  el("circle",{cx:287,cy:528,r:30,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.8},rf);
+  el("image",{href:"photos/mama.jpg",x:259,y:500,width:56,height:56,"clip-path":"url(#rootclip)",preserveAspectRatio:"xMidYMid slice"},rf);
+  el("circle",{cx:287,cy:528,r:24,fill:"none",stroke:"#fff3c0","stroke-width":.8,"stroke-dasharray":"0.1 2.4","stroke-linecap":"round"},rf);
+  const rl=el("text",{x:287,y:566,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":11,fill:"#5a1a0e"},rf);rl.textContent="Светлана";
+  rg.addEventListener("click",()=>open("svetlana"));rg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open("svetlana")}});
+  const sc=document.getElementById("tree-scroll");requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
+}
+
+// ---------- dad's branch as medallion chips ----------
+(function(){const rows=[["Папа",["evgeny"]],["Бабушка и дедушка",["gennadiy","galina"]],["Прабабушки и прадедушки",["prokopiy","anna_l","alexandr_m","fedosia"]],["Прапрадеды",["fedor_t","andrian","dmitriy","vera_m","timofey"]]];
+  document.getElementById("dad-branch").innerHTML=rows.map(([t,ids])=>`<div class="chips-gen"><b>${t}</b><div class="chips">${ids.map(id=>{const p=P[id];const y=p.b?String(p.b).match(/\d{4}/):null;return`<button type="button" class="chip" data-go="${id}">${p.s}${y?`<small>${y[0]}</small>`:""}</button>`}).join("")}</div></div>`).join("");
+  document.querySelectorAll("#dad-branch [data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))})();
+
+// ---------- person card ----------
+function genOf(id){for(const r of["svetlana","evgeny"]){const g=(function w(f,n){if(f===id)return n;const p=P[f];if(!p)return -1;for(const k of[p.f,p.m]){if(k){const x=w(k,n+1);if(x>=0)return x}}return -1})(r,0);if(g>=0)return r==="evgeny"&&g>0?g:g}return -1}
+function childOf(id){for(const k in P){if(P[k].f===id||P[k].m===id)return k}return null}
+const veil=document.getElementById("veil"),card=document.getElementById("card");let lastFocus=null;
+function open(id){
+  const p=P[id],g=genOf(id),st=ST[p.st||"fam"],rows=[];
+  if(p.b)rows.push([p.sex==="f"?"Родилась":"Родился",p.b]);if(p.d)rows.push([p.sex==="f"?"Ушла":"Ушёл",p.d]);if(p.place)rows.push(["Место",p.place]);if(p.kids)rows.push(["Дети",p.kids]);
+  const rel=(k,l)=>k&&P[k]?`<button type="button" data-go="${k}">${l}: ${P[k].s}</button>`:"";const ch=childOf(id);
+  card.innerHTML=`<button type="button" class="close" id="card-close">Закрыть</button>
+    <div class="gen">${id==="svetlana"?"в центре древа":(GEN[g]||"")}</div><h3 id="card-title">${p.n}</h3>${p.alt?`<p class="alt">${p.alt}</p>`:""}
+    ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}${p.quote?`<p class="quote">${p.quote}</p>`:""}
+    ${p.notes&&p.notes.length?`<ul>${p.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
+    ${p.war?`<div class="war"><h4>Награды и подвиги</h4>${p.war.map(w=>`<p><b>${w[0]}</b>${w[1]?". "+w[1]:""} <a href="${w[2]}" target="_blank" rel="noopener">документ</a></p>`).join("")}${p.docnote?`<small>${p.docnote}</small>`:""}${DOCS.some(d=>d.who===id)?`<div class="docthumbs">${DOCS.map((d,i)=>d.who===id?`<button type="button" data-cdoc="${i}"><img src="docs/${d.f}.jpg" alt="${d.t}"><span>${d.d.split(" · ")[0]}</span></button>`:"").join("")}</div>`:""}</div>`:""}
+    ${p.sib&&p.sib.length?`<p style="margin:12px 0 0"><span style="color:var(--muted-dark)">Братья и сёстры:</span> ${p.sib.join(", ")}</p>`:""}
+    <span class="pill ${st[0]}">${st[1]}</span><div class="rel">${rel(p.f,"Отец")}${rel(p.m,"Мать")}${ch?rel(ch,"Ребёнок"):""}</div>`;
+  card.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)));
+  card.querySelectorAll("[data-cdoc]").forEach(b=>b.addEventListener("click",()=>{const d=DOCS[+b.dataset.cdoc];showImg(`docs/${d.f}.jpg`,d.t)}));
+  document.getElementById("card-close").addEventListener("click",close);
+  if(veil.hidden){lastFocus=document.activeElement;veil.hidden=false}card.scrollTop=0;document.getElementById("card-close").focus();
+}
+function close(){veil.hidden=true;if(lastFocus)lastFocus.focus()}
+veil.addEventListener("click",e=>{if(e.target===veil)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!veil.hidden)close();lb.hidden=true}});
+
+// ---------- archival documents ----------
+const DOCS=[
+  {f:"nikolay-1943-list",who:"nikolay",t:"Наградной лист, орден Красной Звезды",d:"24 августа 1943 · Николай Евтихиевич",s:"ЦАМО, ф. 33, оп. 686044, д. 31"},
+  {f:"nikolay-1943-order",who:"nikolay",t:"Приказ ВС 53-й армии № 553",d:"6 сентября 1943 · первая страница",s:"ЦАМО, ф. 33, оп. 686044, д. 31"},
+  {f:"nikolay-1944-list",who:"nikolay",t:"Наградной лист, орден Отечественной войны II ст.",d:"3 сентября 1944 · Яссы",s:"ЦАМО, ф. 33, оп. 690306, д. 613"},
+  {f:"nikolay-1945-list",who:"nikolay",t:"Наградной лист, орден Красной Звезды",d:"1945 · Силезия, последняя ночь войны",s:"ЦАМО, ф. 33, оп. 686196, д. 1087"},
+  {f:"nikolay-1945-order",who:"nikolay",t:"Приказ 58-й инженерно-сапёрной бригады № 22/н",d:"15 мая 1945 · первая страница",s:"ЦАМО, ф. 33, оп. 686196, д. 1087"},
+  {f:"prokopiy-1944-list",who:"prokopiy",t:"Наградной лист, медаль «За отвагу»",d:"18 ноября 1944 · Прокопий Фёдорович",s:"ЦАМО, ф. 33, оп. 690306, д. 2911"},
+  {f:"prokopiy-1945-order",who:"prokopiy",t:"Приказ 69-й морской стрелковой бригады № 3",d:"7 января 1945 · первая страница",s:"ЦАМО, ф. 33, оп. 690306, д. 2911"}
+];
+function showImg(src,alt){lbImg.src=src;lbImg.alt=alt;lb.hidden=false;document.getElementById("lb-close").focus()}
+document.getElementById("docs-grid").innerHTML=DOCS.map((d,i)=>`<button type="button" class="doc" data-doc="${i}"><div class="sheet"><img src="docs/${d.f}.jpg" alt="${d.t}" loading="lazy"></div><b>${d.t}</b><small>${d.d}</small><small>${d.s}</small></button>`).join("");
+document.querySelectorAll("[data-doc]").forEach(b=>b.addEventListener("click",()=>{const d=DOCS[+b.dataset.doc];showImg(`docs/${d.f}.jpg`,d.t)}));
+
+// ---------- timeline ----------
+const TL=[["1760","В селе Кислом рождается Иван Саввич Комаров, самый ранний известный предок."],["1797","Рождается его сын Михаил Иванович."],["1822","Рождается Кузьма Михайлович Комаров."],
+ ["1850","В Закомалдине рождается Федора Попова, в 1851-м — Алексей Соколов, будущие родители Фомы."],["1865","В Кислом рождается Агафья Комарова, мать Татьяны."],
+ ["1896","В селе Ольгино под Омском рождается Василий Иванович Кузнецов, отец бабушки Веры."],["1902","Январь: Фома Соколов и Татьяна Кузнецова венчаются."],
+ ["1918","В Терешках на Полтавщине рождается Николай Евтихиевич."],["1922–24","Рождаются Прокопий Тельнов, Василий Надточий, Вера Кузнецова и Анна Лаптева."],
+ ["1925","10 марта в Сандыктау рождается Зоя."],["1930-е","Соколовы переезжают из Казахстана в Челябинск."],
+ ["1943","Николай строит переправу через Лопань под Харьковом. Первый орден Красной Звезды."],["1944","Яссы: орден Отечественной войны. Прокопий получает медаль «За отвагу» в Заполярье."],
+ ["8 мая 1945","В последнюю ночь войны рота Николая снимает 800 мин."],["1972","Рождается Светлана."],["1999 · 2002 · 2015","Рождаются Соня, Анжелика и Ева."]];
+document.getElementById("tl").innerHTML=TL.map(([y,t])=>`<li><span class="y gold-text">${y}</span><span class="t">${t}</span></li>`).join("");
+
+// ---------- album ----------
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lb-img");
+(function(){const g=document.getElementById("album-grid");
+  for(let i=1;i<=19;i++){const b=document.createElement("button");b.type="button";b.innerHTML=`<img src="photos/p${i}.jpg" alt="Фото из семейного архива № ${i}" loading="lazy"><span>№ ${i}</span>`;
+    b.addEventListener("click",()=>{lbImg.src=`photos/p${i}.jpg`;lbImg.alt=`Фото № ${i}`;lb.hidden=false;document.getElementById("lb-close").focus()});g.appendChild(b)}
+  document.getElementById("lb-close").addEventListener("click",()=>{lb.hidden=true;lb.classList.remove("zoom")});
+  lb.addEventListener("click",e=>{if(e.target===lb){lb.hidden=true;lb.classList.remove("zoom")}});
+  lbImg.addEventListener("click",()=>lb.classList.toggle("zoom"))})();
+
+// ---------- gentle parallax on painting bands ----------
+if(!reduce){const bands=[...document.querySelectorAll("[data-parallax] img")];const tick=()=>{const vh=innerHeight;for(const im of bands){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translateY(${(k*-7).toFixed(2)}%) scale(1.04)`}};addEventListener("scroll",tick,{passive:true});tick()}
+
+drawTree();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawTree);
+</script>
