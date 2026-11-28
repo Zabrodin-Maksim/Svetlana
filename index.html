@@ -256,7 +256,7 @@ section{position:relative}
 
 <section id="tree-section" aria-label="Родовое древо">
   <div class="wrap">
-    <div class="section-head"><div class="eyebrow">Древо жизни</div><h2 class="gold-text">Корни и ветви</h2><p>У ствола — ты. Выше по веткам твои родители, бабушки, дедушки и прадеды. Слева род папы, Николаенко и Соколовых. Справа род мамы, Надточий и Кузнецовых. Нажми на медальон, чтобы узнать о человеке.</p></div>
+    <div class="section-head"><div class="eyebrow">Древо жизни</div><h2 class="gold-text">Корни и ветви</h2><p>У ствола — Соня, Анжелика и Ева. Слева поднимается линия папы: Тельновы, Лаптевы, Марченко. Справа — линия мамы: Николаенко, Соколовы, Кузнецовы, Комаровы, Надточий. Нажми на медальон, чтобы узнать о человеке.</p></div>
     <div class="tree-frame"><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 0 564 773" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
     <p class="tree-hint">Золотые нити связывают детей и родителей. Чистые овалы — те, кого ещё предстоит найти.</p>
     <div class="legend"><span><i style="background:#2f8f5b"></i>подтверждено документами</span><span><i style="background:#e7a13a"></i>со слов семьи</span><span><i style="background:#b07ab0"></i>прочитано неуверенно</span></div>
@@ -264,7 +264,7 @@ section{position:relative}
     <div class="branch">
       <div class="round"><img src="art/tree-of-life.jpg" alt="Картина: древо жизни, тянущееся к Земле и солнцу"></div>
       <div>
-        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Вторая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род папы</h2><p style="margin:0">Тельновы, Лаптевы и Марченко. Эта ветвь — у Сони, Анжелики и Евы.</p></div>
+        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Вторая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род папы</h2><p style="margin:0 0 12px">Тельновы, Лаптевы и Марченко — левая сторона древа. Прокопий Тельнов воевал в Заполярье и получил медаль «За отвагу». Андриан Лаптев прожил 85 лет. Дмитрий Марченко погиб на войне. Пустые таблички над ними ждут, пока найдутся их родители и деды.</p></div>
         <div id="dad-branch"></div>
       </div>
     </div>
@@ -421,6 +421,7 @@ section{position:relative}
 <script>
 // st: doc = military archive documents; arch = metric-book finds by relatives; fam = family memory/notes; q = uncertain reading
 const P={
+  kids:{n:"Соня, Анжелика и Ева",s:"Дочери",virtual:true,sex:"f",b:"1999 · 2002 · 2015",f:"evgeny",m:"svetlana",st:"fam",notes:["Соня — 1999","Анжелика — 2002","Ева — 2015","От них, у самого ствола, древо поднимается к двум родам: папиному и мамину."]},
   svetlana:{n:"Светлана",s:"Светлана",sex:"f",b:"1972",f:"alexandr",m:"raya",st:"fam",sib:["Ольга — сестра","Женя — брат (имя на схеме читается неуверенно)"],kids:"Соня (1999), Анжелика (2002), Ева (2015)",notes:["Центр этого солнца — ты."]},
   evgeny:{n:"Евгений Геннадьевич Тельнов",s:"Евгений",sex:"m",b:"1977",f:"gennadiy",m:"galina",st:"fam",sib:["Сергей — брат"],notes:["Папа Сони, Анжелики и Евы."]},
   alexandr:{n:"Александр Николаевич Николаенко",s:"Александр",sex:"m",d:"18.03.2015",f:"nikolay",m:"zoya",st:"fam",sib:["Таня — сестра","брат, умер в детстве"],notes:["Любил одиночество и природу."]},
@@ -445,12 +446,12 @@ const P={
   ivan_k:{n:"Иван Кузнецов",s:"Иван",sex:"m",st:"fam"},
   ilya:{n:"Илья",s:"Илья",sex:"m",st:"fam"},
   aleksey:{n:"Алексей Александрович Соколов",s:"Алексей",sex:"m",b:"1851",f:"aleksandr_s",m:"darya",st:"arch"},
-  fedora:{n:"Федора Фёдоровна Соколова",s:"Федора",alt:"урождённая Попова",sex:"f",b:"1850",place:"с. Закомалдино",f:"fedor_p",m:"ekaterina",st:"arch"},
+  fedora:{n:"Федора Феофановна Соколова",s:"Федора",alt:"урождённая Попова",sex:"f",b:"1850",place:"с. Закомалдино",f:"fedor_p",m:"ekaterina",st:"arch"},
   nikolay_k:{n:"Николай Максимович Кузнецов",s:"Николай",sex:"m",st:"arch"},
   agafya:{n:"Агафья Кузьминична Кузнецова",s:"Агафья",alt:"урождённая Комарова",sex:"f",b:"1865",place:"с. Кислое (Кислянское)",f:"kuzma",m:"anna_f",st:"arch"},
-  aleksandr_s:{n:"Александр Иванович Соколов",s:"Александр",sex:"m",b:"около 1808",st:"q",notes:["Год на схеме читается неуверенно: 1808 или 1831."]},
+  aleksandr_s:{n:"Александр Иванович Соколов",s:"Александр",sex:"m",b:"30.08.1831",st:"q",notes:["По семейным записям — отец Алексея; но в семье сомневаются, отец он ему или старший брат."]},
   darya:{n:"Дарья Егоровна Соколова",s:"Дарья",alt:"урождённая Русина",sex:"f",b:"1810",st:"arch"},
-  fedor_p:{n:"Фёдор Лукич Попов",s:"Фёдор",sex:"m",b:"1819",st:"arch"},
+  fedor_p:{n:"Феофан Лукич Попов",s:"Феофан",alt:"в записях «Лукин» или «Лупин»",sex:"m",b:"1819",st:"arch"},
   ekaterina:{n:"Екатерина Леонтьевна Попова",s:"Екатерина",sex:"f",b:"1819",st:"arch"},
   kuzma:{n:"Кузьма Михайлович Комаров",s:"Кузьма",sex:"m",b:"1822",d:"1882",place:"с. Кислое",f:"mikhail",m:null,st:"arch"},
   anna_f:{n:"Анна Фёдоровна Комарова",s:"Анна",sex:"f",b:"1833",st:"arch"},
@@ -499,21 +500,21 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // centres of the painted oval plaques, measured on the 564×773 painting (in display px of a 1.5× copy → divided below)
 const OV_L=[[207,277],[265,293],[190,333],[263,347],[205,388],[283,387],[168,405],[228,435],[290,433],[132,473],[185,465],[247,479],[340,470],[382,478],[213,505],[165,530],[253,542],[322,515],[416,527],[180,582],[310,563],[343,575],[388,573],[226,612],[265,627],[316,630],[366,642],[198,698],[255,727],[223,778],[352,790]].map(([a,b])=>[a/1.5,b/1.5]);
 const OV_R=[[489,330],[570,392],[643,432],[690,474],[645,490],[577,505],[495,515],[437,595],[654,553],[592,582],[546,645],[478,637],[623,647],[700,664],[498,695],[593,718],[671,727],[730,730],[498,770],[543,766],[660,782],[624,805]].map(([a,b])=>[a/1.5,b/1.5]);
-const POS={
-  alexandr:[215,478], raya:[365,478],
-  zoya:[150,425], nikolay:[275,425], vasiliy_n:[330,425], vera:[420,425],
-  tatyana:[95,372], foma:[190,372], evtikhiy:[250,372], ustinya:[305,372], fedor_n:[360,372], vasiliy_k:[420,372], evdokiya:[470,372],
-  agafya:[80,318], nikolay_k:[126,318], aleksey:[180,318], fedora:[230,318], yakov:[305,318], ivan_k:[420,318], ilya:[470,318],
-  kuzma:[72,262], anna_f:[118,262], aleksandr_s:[164,262], darya:[210,262], fedor_p:[256,262], ekaterina:[302,262],
-  mikhail:[112,212], ivan_s:[180,175], anna_t:[226,175]
-};
+// one row per generation from the daughters: papa's line on the left, mama's line on the right
+const POS={"evgeny":[215,482],"svetlana":[360,482],
+"gennadiy":[150,440],"galina":[250,440],"alexandr":[330,440],"raya":[430,440],
+"prokopiy":[110,398],"anna_l":[160,398],"alexandr_m":[222,398],"fedosia":[266,398],"nikolay":[312,398],"zoya":[358,398],"vasiliy_n":[420,398],"vera":[470,398],
+"fedor_t":[90,356],"andrian":[135,356],"dmitriy":[180,356],"vera_m":[220,356],"timofey":[260,356],"evtikhiy":[300,356],"ustinya":[337,356],"foma":[374,356],"tatyana":[411,356],"fedor_n":[448,356],"vasiliy_k":[485,356],"evdokiya":[522,356],
+"yakov":[250,314],"aleksey":[292,314],"fedora":[334,314],"nikolay_k":[376,314],"agafya":[418,314],"ivan_k":[476,314],"ilya":[518,314],
+"aleksandr_s":[215,272],"darya":[255,272],"fedor_p":[300,272],"ekaterina":[340,272],"kuzma":[400,272],"anna_f":[440,272],
+"mikhail":[400,230],"ivan_s":[375,190],"anna_t":[425,190]};
 function drawTree(){
   const svg=document.getElementById("tree");svg.textContent="";
   const d=el("defs",{},svg);
   const f=el("filter",{id:"threadglow",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:1.1,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
   const iv=el("radialGradient",{id:"iv",cx:"40%",cy:"35%"},d);[["0","#fffdf5"],[".7","#f6ecd4"],["1","#dcc79a"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},iv));
   const gd=el("linearGradient",{id:"gd",x1:0,y1:0,x2:1,y2:1},d);[["0","#fff0b0"],[".35","#f2b53a"],[".7","#9a6418"],["1","#ffd66b"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},gd));
-  const cp=el("clipPath",{id:"rootclip"},d);el("circle",{cx:287,cy:528,r:24},cp);
+  const cp=el("clipPath",{id:"rootclip"},d);el("circle",{cx:POS.svetlana[0],cy:POS.svetlana[1],r:17},cp);
   el("image",{href:"art/tree.jpg",x:0,y:0,width:564,height:773},svg);
   // re-letter the banner
   el("path",{id:"banner-path",d:"M150 108 Q 287 150 425 105",fill:"none",stroke:"#e9dfc6","stroke-width":17,"stroke-linecap":"round",opacity:.97},svg);
@@ -522,7 +523,7 @@ function drawTree(){
   el("rect",{x:268,y:506,width:40,height:196,rx:4,fill:"#ece3cc"},svg);
   [["Соня","1999"],["Анжелика","2002"],["Ева","2015"]].forEach(([n,y],i)=>{const t=el("text",{x:288,y:572+i*40,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":n.length>5?8.4:10,fill:"#5a1a0e"},svg);t.textContent=n;const t2=el("text",{x:288,y:582+i*40,"text-anchor":"middle","font-family":"Lora,serif","font-size":5.5,fill:"#7a5a3c"},svg);t2.textContent=y});
   // hand-placed tiers: one row per generation, papa's line on the left, mama's line on the right
-  const pos=Object.assign({svetlana:[287,528]},POS);
+  const pos=Object.assign({kids:[287,528]},POS);
   const order=Object.keys(POS).map(id=>[id,null,childOf(id)]);
   const near=o=>Object.values(pos).some(q=>Math.abs(q[0]-o[0])<24&&Math.abs(q[1]-o[1])<18);
   const used=new Set();[["L",OV_L],["R",OV_R]].forEach(([k,l])=>l.forEach((o,i)=>{if(near(o))used.add(k+i)}));
@@ -531,25 +532,31 @@ function drawTree(){
   for(const [id,,child] of order){if(!pos[id])continue;const a=pos[child],b=pos[id];const mx=(a[0]+b[0])/2+(b[0]-a[0])*.1,my=(a[1]+b[1])/2+8;
     const dpath=`M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`;el("path",{d:dpath,class:"thread"},th);el("path",{d:dpath,class:"spark",style:`animation-delay:${(-Math.random()*3).toFixed(2)}s`},th)}
   // blank out unused plaques (still to be found)
-  [["L",OV_L],["R",OV_R]].forEach(([k,list])=>list.forEach((o,i)=>{if(!used.has(k+i)){el("ellipse",{cx:o[0],cy:o[1],rx:10.5,ry:13,fill:"#ece3cc",opacity:.96},svg)}}));
+  [OV_L,OV_R].forEach(list=>list.forEach(o=>el("ellipse",{cx:o[0],cy:o[1],rx:10.5,ry:13,fill:"#ece3cc",opacity:.96},svg)));
   // medallions
   const mg=el("g",{},svg);
+  const bind=(g,id)=>{g.addEventListener("click",()=>open(id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(id)}})};
   for(const [id] of order){const o=pos[id];if(!o)continue;const p=P[id],st=ST[p.st||"fam"];
     const g=el("g",{class:"med",tabindex:0,role:"button","aria-label":p.n},mg),face=el("g",{class:"face"},g);
-    el("ellipse",{cx:o[0],cy:o[1],rx:21,ry:15,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.6},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:18.6,ry:12.8,fill:"url(#iv)"},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:16.8,ry:11.2,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.6,"stroke-dasharray":"0.1 2","stroke-linecap":"round"},face);
-    el("circle",{cx:o[0]+16,cy:o[1]-10,r:2.6,fill:st[2],stroke:"#fff","stroke-width":.7},face);
-    const t=el("text",{x:o[0],y:o[1]+1.5,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?6.6:7.8,fill:"#4a1d0c"},face);t.textContent=p.s;
-    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+8,"text-anchor":"middle","font-family":"Lora,serif","font-size":4.4,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
-    g.addEventListener("click",()=>open(id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(id)}})}
-  // the root: Svetlana's portrait on the trunk
-  const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Светлана"},svg),rf=el("g",{class:"face"},rg);
-  el("circle",{cx:287,cy:528,r:30,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.8},rf);
-  el("image",{href:"photos/mama.jpg",x:259,y:500,width:56,height:56,"clip-path":"url(#rootclip)",preserveAspectRatio:"xMidYMid slice"},rf);
-  el("circle",{cx:287,cy:528,r:24,fill:"none",stroke:"#fff3c0","stroke-width":.8,"stroke-dasharray":"0.1 2.4","stroke-linecap":"round"},rf);
-  const rl=el("text",{x:287,y:566,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":11,fill:"#5a1a0e"},rf);rl.textContent="Светлана";
-  rg.addEventListener("click",()=>open("svetlana"));rg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open("svetlana")}});
+    if(id==="svetlana"){ // mama: her portrait in a golden ring
+      el("circle",{cx:o[0],cy:o[1],r:21,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.7},face);
+      el("image",{href:"photos/mama.jpg",x:o[0]-19,y:o[1]-17,width:38,height:38,"clip-path":"url(#rootclip)",preserveAspectRatio:"xMidYMid slice"},face);
+      el("circle",{cx:o[0],cy:o[1],r:17,fill:"none",stroke:"#fff3c0","stroke-width":.7,"stroke-dasharray":"0.1 2.2","stroke-linecap":"round"},face);
+      const lbl=el("text",{x:o[0],y:o[1]+29,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":9,fill:"#fff6d8",stroke:"#5a1a0e","stroke-width":2.2,"paint-order":"stroke"},face);lbl.textContent="Светлана";
+      bind(g,id);continue}
+    el("ellipse",{cx:o[0],cy:o[1],rx:17.5,ry:12.5,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.55},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:15.5,ry:10.6,fill:"url(#iv)"},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:14,ry:9.3,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.5,"stroke-dasharray":"0.1 1.8","stroke-linecap":"round"},face);
+    el("circle",{cx:o[0]+13.5,cy:o[1]-8.5,r:2.2,fill:st[2],stroke:"#fff","stroke-width":.6},face);
+    const t=el("text",{x:o[0],y:o[1]+1.4,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?5.4:6.4,fill:"#4a1d0c"},face);t.textContent=p.s;
+    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+7,"text-anchor":"middle","font-family":"Lora,serif","font-size":3.7,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
+    bind(g,id)}
+  // the root on the trunk: the daughters
+  const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Соня, Анжелика и Ева"},svg),rf=el("g",{class:"face"},rg);
+  el("circle",{cx:287,cy:528,r:24,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.8},rf);
+  el("circle",{cx:287,cy:528,r:20,fill:"url(#iv)"},rf);
+  el("path",{d:"M287 536c-7-5-12-8.6-12-13.4a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 4.8-5 8.4-12 13.4z",fill:"#c22a2a",stroke:"#f2b53a","stroke-width":.8},rf);
+  bind(rg,"kids");
   const sc=document.getElementById("tree-scroll");requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
 }
 
@@ -559,7 +566,8 @@ function drawTree(){
   document.querySelectorAll("#dad-branch [data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))})();
 
 // ---------- person card ----------
-function genOf(id){for(const r of["svetlana","evgeny"]){const g=(function w(f,n){if(f===id)return n;const p=P[f];if(!p)return -1;for(const k of[p.f,p.m]){if(k){const x=w(k,n+1);if(x>=0)return x}}return -1})(r,0);if(g>=0)return r==="evgeny"&&g>0?g:g}return -1}
+function genOf(id){return(function w(f,n){if(f===id)return n;const p=P[f];if(!p)return -1;for(const k of[p.f,p.m]){if(k){const x=w(k,n+1);if(x>=0)return x}}return -1})("kids",0)}
+function sideOf(id){const inLine=(r)=>(function w(f){if(f===id)return true;const p=P[f];return !!p&&[p.f,p.m].some(k=>k&&w(k))})(r);return inLine("evgeny")?"линия папы":inLine("svetlana")?"линия мамы":""}
 function childOf(id){for(const k in P){if(P[k].f===id||P[k].m===id)return k}return null}
 const veil=document.getElementById("veil"),card=document.getElementById("card");let lastFocus=null;
 function open(id){
@@ -567,7 +575,7 @@ function open(id){
   if(p.b)rows.push([p.sex==="f"?"Родилась":"Родился",p.b]);if(p.d)rows.push([p.sex==="f"?"Ушла":"Ушёл",p.d]);if(p.place)rows.push(["Место",p.place]);if(p.kids)rows.push(["Дети",p.kids]);
   const rel=(k,l)=>k&&P[k]?`<button type="button" data-go="${k}">${l}: ${P[k].s}</button>`:"";const ch=childOf(id);
   card.innerHTML=`<button type="button" class="close" id="card-close">Закрыть</button>
-    <div class="gen">${id==="svetlana"?"в центре древа":(GEN[g]||"")}</div><h3 id="card-title">${p.n}</h3>${p.alt?`<p class="alt">${p.alt}</p>`:""}
+    <div class="gen">${id==="kids"?"у ствола древа":[GEN[g]?GEN[g]+" дочерей":"",sideOf(id)].filter(Boolean).join(" · ")}</div><h3 id="card-title">${p.n}</h3>${p.alt?`<p class="alt">${p.alt}</p>`:""}
     ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}${p.quote?`<p class="quote">${p.quote}</p>`:""}
     ${p.notes&&p.notes.length?`<ul>${p.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
     ${p.war?`<div class="war"><h4>Награды и подвиги</h4>${p.war.map(w=>`<p><b>${w[0]}</b>${w[1]?". "+w[1]:""} <a href="${w[2]}" target="_blank" rel="noopener">документ</a></p>`).join("")}${p.docnote?`<small>${p.docnote}</small>`:""}${DOCS.some(d=>d.who===id)?`<div class="docthumbs">${DOCS.map((d,i)=>d.who===id?`<button type="button" data-cdoc="${i}"><img src="docs/${d.f}.jpg" alt="${d.t}"><span>${d.d.split(" · ")[0]}</span></button>`:"").join("")}</div>`:""}</div>`:""}
