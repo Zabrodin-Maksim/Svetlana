@@ -812,7 +812,7 @@ function mapInfo(pl){const box=document.getElementById("map-info");
   const kind=pl.line==="war"?"фронтовая дорога":pl.line==="dad"?"род папы":pl.line==="both"?"обе ветви":"род мамы";
   box.innerHTML=`<div class="k">${kind}</div><h3>${pl.n}</h3>${pl.sub?`<div style="color:var(--muted-dark);font-style:italic">${pl.sub}</div>`:""}<div class="when">${pl.when}</div><p>${pl.t}</p><div class="chips">${pl.people.filter(k=>P[k]).map(k=>`<button type="button" class="chip" data-go="${k}">${P[k].s}</button>`).join("")}</div>`;
   box.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))}
-function drawMap(){
+function renderMap(){
   if(!window.d3||!window.__world)return;const svg=d3.select("#map");svg.selectAll("*").remove();
   const W=1000,H=600,pad=48;
   const proj=d3.geoConicConformal().rotate([-50,0]).parallels([48,62]);
@@ -867,7 +867,7 @@ function applyLayer(){const show=l=>mapLayer==="all"||l===mapLayer||(l==="both"&
   document.querySelectorAll("#map [data-line]").forEach(n=>n.classList.toggle("dim",!show(n.dataset.line)))}
 document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{mapLayer=b.dataset.layer;document.querySelectorAll("[data-layer]").forEach(x=>x.setAttribute("aria-pressed",x===b));applyLayer()}));
 mapInfo(null);
-window.drawMap=function(){drawMap();const m=document.getElementById("map");
+window.drawMap=function(){renderMap();const m=document.getElementById("map");
   if(reduce||!("IntersectionObserver" in window))return;m.classList.add("pre");
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();requestAnimationFrame(()=>m.classList.remove("pre"))}},{threshold:.25});io.observe(m)};
 if(window.__world)window.drawMap();
