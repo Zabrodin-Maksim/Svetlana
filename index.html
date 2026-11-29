@@ -27,11 +27,12 @@ h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
 
 /* ---- hero: sequin rainbow painting with mom's portrait in the heart ---- */
 .hero{position:relative;height:clamp(560px,86vh,880px);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
-.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
+/* the sunburst sits at 54% of the painting: widen it by 10% and shift left so that point lands on the page centre */
+.hero .art{position:absolute;top:0;left:-9.4%;width:110%;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.09)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,48,.15) 0%,rgba(13,16,48,0) 30%,rgba(13,16,48,0) 60%,rgba(13,16,48,.92) 94%,var(--velvet))}
 #glitter{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.portrait{position:absolute;left:54%;top:52%;z-index:2;width:clamp(150px,24vw,250px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.portrait{position:absolute;left:50%;top:52%;z-index:2;width:clamp(150px,24vw,250px);aspect-ratio:1;transform:translate(-50%,-50%)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%;display:block;position:relative;z-index:1;
   box-shadow:0 0 0 5px #ffd979,0 0 0 9px #c2731a,0 0 0 13px rgba(255,217,121,.6),0 0 60px 18px rgba(255,200,90,.65)}
 .portrait::before{content:"";position:absolute;inset:-28px;border-radius:50%;z-index:0;
