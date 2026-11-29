@@ -30,7 +30,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
 /* the sunburst sits at 54% of the painting: widen it by 10% and shift left so that point lands on the page centre */
 .hero .art{position:absolute;top:0;left:-9.4%;width:110%;max-width:none;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.09)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,48,.15) 0%,rgba(13,16,48,0) 30%,rgba(13,16,48,0) 60%,rgba(8,11,40,.92) 94%,#080b28)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,16,48,.15) 0%,rgba(13,16,48,0) 30%)}
+/* only the painting and its glitter fade out at the bottom; the title stays fully opaque */
+.hero .art,#glitter{-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 #glitter{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .portrait{position:absolute;left:50%;top:52%;z-index:2;width:clamp(150px,24vw,250px);aspect-ratio:1;transform:translate(-50%,-50%)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%;display:block;position:relative;z-index:1;
