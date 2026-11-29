@@ -179,6 +179,43 @@ section{position:relative}
 .place h3{font-size:1.4rem;color:var(--gold-2)}
 .place p{margin:4px 0 0;font-size:.95rem;color:var(--ink-soft)}
 
+/* ---- family map ---- */
+.map-tools{display:flex;justify-content:center;flex-wrap:wrap;width:max-content;max-width:100%;margin:0 auto 16px}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(13,16,48,.7);box-shadow:inset 0 0 0 1px rgba(242,181,58,.5)}
+.seg button{font:600 .92rem/1 var(--body);border:0;background:transparent;color:var(--ink-soft);padding:10px 15px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-2),var(--amber));color:#3a1d05}
+.map-shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.map-frame{position:relative;border-radius:10px;padding:12px;background:linear-gradient(135deg,#f7d57a,#a8691d 25%,#f3cd6c 50%,#94591a 75%,#f0c868);box-shadow:0 40px 90px -30px #000;min-width:0}
+.map-scroll{overflow-x:auto;border-radius:4px;background:#a9bccb;-webkit-overflow-scrolling:touch}
+#map{display:block;width:100%;min-width:760px;height:auto}
+#map .country{fill:url(#parch);stroke:#8a6a3a;stroke-width:.6;stroke-linejoin:round}
+#map .country.home{fill:#f3e3bd}
+#map .grat{fill:none;stroke:#7d96ab;stroke-width:.5;opacity:.45}
+#map .route{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease var(--d,0s),opacity .4s}
+#map.pre .route{stroke-dashoffset:1}
+#map .route-glow{fill:none;stroke-linecap:round;opacity:.35;filter:url(#mglow)}
+#map .pin{cursor:pointer;transition:opacity .4s}
+#map .pin .dot{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,1.6,.4,1) var(--d,0s)}
+#map.pre .pin .dot{transform:scale(0)}
+#map .pin:hover .dot,#map .pin.sel .dot{transform:scale(1.25)}
+#map .pin .ring{fill:none;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+#map .plabel{font-family:"Cormorant Garamond",serif;font-weight:700;fill:#3a2410;paint-order:stroke;stroke:#fbf3de;stroke-width:3.4px;stroke-linejoin:round;pointer-events:none}
+#map .pyear{font-family:Lora,serif;fill:#6b4a26;paint-order:stroke;stroke:#fbf3de;stroke-width:3px;pointer-events:none}
+#map .clabel{font-family:"Cormorant Garamond",serif;font-style:italic;fill:#7b6340;opacity:.75;letter-spacing:.2em;pointer-events:none}
+#map .dim{opacity:.12}
+.map-info{border-radius:18px;padding:20px;color:var(--ink-dark);background:radial-gradient(130% 90% at 50% 0%,#fffaee,var(--ivory) 60%,var(--ivory-2));box-shadow:0 0 0 2px var(--gold),0 24px 60px -30px #000;min-height:200px}
+.map-info .k{font:600 .74rem/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--flame)}
+.map-info h3{font-size:1.6rem;line-height:1.15;color:#3a1d05;margin:4px 0 4px}
+.map-info .when{font-family:var(--script);font-size:1.3rem;color:#b8263a}
+.map-info p{margin:8px 0}
+.map-info .chips{margin-top:8px}
+.map-info .chip{font-size:1.1rem;padding:8px 13px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:12px;font-size:.88rem;color:var(--ink-soft)}
+.map-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.map-legend .credit{opacity:.7}
+@media (max-width:900px){.map-shell{grid-template-columns:minmax(0,1fr)}}
+
 /* ---- album ---- */
 .album{columns:4 220px;column-gap:18px}
 .album button{display:block;width:100%;margin:0 0 18px;padding:10px 10px 6px;border:0;border-radius:6px;cursor:zoom-in;break-inside:avoid;
@@ -415,16 +452,18 @@ section{position:relative}
 
 <section id="places">
   <div class="wrap">
-    <div class="section-head"><div class="eyebrow">География</div><h2 class="gold-text">Земли рода</h2></div>
-    <div class="places">
-      <div class="place"><h3>Кислое и Закомалдино</h3><p>Курганская область, до революции Челябинский уезд. Здесь с 1760 года жили Комаровы, Кузнецовы, Поповы и Соколовы.</p></div>
-      <div class="place"><h3>Сандыктау</h3><p>Акмолинская область, Казахстан. Здесь в 1925 году родилась Зоя.</p></div>
-      <div class="place"><h3>Магнитогорск</h3><p>Сюда в 1930-е переехали Фома и Татьяна Соколовы. Фома строил домну, здесь выросла Зоя.</p></div>
-      <div class="place"><h3>Чукотка</h3><p>Здесь учительствовала старшая сестра Зои. Сюда тринадцатилетняя Зоя приехала одна, и отсюда ушла на фронт.</p></div>
-      <div class="place"><h3>Терешки</h3><p>Полтавский район. Родина Николая, 1918 год.</p></div>
-      <div class="place"><h3>Омская область</h3><p>Ольгино, Горьковский район, Верхний Челдак, завод имени Баранова.</p></div>
-      <div class="place"><h3>Фронтовые дороги</h3><p>Харьков, Яссы, Силезия, Заполярье.</p></div>
+    <div class="section-head"><div class="eyebrow">География</div><h2 class="gold-text">Карта рода</h2><p>Откуда родом каждая ветвь и какими дорогами шли предки: от сёл за Уралом и Полтавщины до Магнитки, Чукотки, Омска и фронтовых дорог до Силезии. Нажми на место на карте.</p></div>
+    <div class="map-tools seg" role="group" aria-label="Что показать на карте">
+      <button type="button" data-layer="all" aria-pressed="true">Все</button>
+      <button type="button" data-layer="mom" aria-pressed="false">Род мамы</button>
+      <button type="button" data-layer="dad" aria-pressed="false">Род папы</button>
+      <button type="button" data-layer="war" aria-pressed="false">Фронтовые дороги</button>
     </div>
+    <div class="map-shell">
+      <div class="map-frame"><div class="map-scroll" id="map-scroll"><svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Карта мест, связанных с родом"><text x="500" y="300" text-anchor="middle" fill="#6b5233" font-family="Cormorant Garamond,serif" font-size="22">Карта загружается…</text></svg></div></div>
+      <aside class="map-info" id="map-info" aria-live="polite"></aside>
+    </div>
+    <div class="map-legend"><span><i style="background:#d8507a"></i>род мамы</span><span><i style="background:#3a62b8"></i>род папы</span><span><i style="background:#b8322a"></i>фронтовые дороги</span><span class="credit">Контуры стран: <a href="https://www.amcharts.com/" target="_blank" rel="noopener">amCharts</a></span></div>
   </div>
 </section>
 
@@ -465,6 +504,7 @@ section{position:relative}
 <div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title" id="card"></div></div>
 <div class="lightbox" id="lb" hidden><button type="button" id="lb-close">Закрыть</button><img id="lb-img" alt=""></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 // st: doc = military archive documents; arch = metric-book finds by relatives; fam = family memory/notes; q = uncertain reading
 const P={
@@ -739,6 +779,103 @@ const lb=document.getElementById("lb"),lbImg=document.getElementById("lb-img");
 // ---------- gentle parallax on painting bands ----------
 if(!reduce){const bands=[...document.querySelectorAll("[data-parallax] img")];const tick=()=>{const vh=innerHeight;for(const im of bands){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translateY(${(k*-7).toFixed(2)}%) scale(1.04)`}};addEventListener("scroll",tick,{passive:true});tick()}
 
+// ---------- family map ----------
+const PLACES=[
+ {id:"kurgan",n:"Кислое и Закомалдино",sub:"Курганская область",ll:[64.5,55.1],line:"mom",when:"1760–1902",people:["ivan_s","anna_t","mikhail","kuzma","agafya","fedora","tatyana","foma"],t:"Сёла бывшего Челябинского уезда. Здесь с XVIII века жили Комаровы, Поповы, Кузнецовы и Соколовы. В январе 1902 года здесь венчались Фома и Татьяна.",lx:-12,ly:-14,anchor:"end"},
+ {id:"sandyk",n:"Сандыктау",sub:"Акмолинская область, Казахстан",ll:[68.76,52.63],line:"mom",when:"1925",people:["zoya","foma","tatyana"],t:"Здесь 10 марта 1925 года родилась Зоя.",lx:0,ly:28,anchor:"middle"},
+ {id:"magn",n:"Магнитогорск",sub:"Челябинская область",ll:[58.98,53.41],line:"mom",when:"1930-е",people:["foma","tatyana","zoya"],t:"Сюда переехали Соколовы. Фома строил домну, здесь выросла Зоя. Сюда же, в госпиталь, к ней приходила мама.",lx:-12,ly:18,anchor:"end"},
+ {id:"sverd",n:"Свердловск",sub:"ныне Екатеринбург",ll:[60.6,56.84],line:"mom",when:"сентябрь 1942",people:["zoya"],t:"Отсюда семнадцатилетняя Зоя ушла в армию: призвана Свердловским горвоенкоматом.",lx:-12,ly:-10,anchor:"end"},
+ {id:"omsk",n:"Омская область",sub:"Ольгино, Горьковский район, Верхний Челдак, Омск",ll:[73.0,55.4],line:"both",when:"1896–2009",people:["vasiliy_k","evdokiya","vasiliy_n","vera","raya","prokopiy","anna_l","gennadiy"],t:"Здесь сошлись обе ветви. Кузнецовы из села Ольгино, Надточий из Горьковского района, Вера на заводе имени Баранова, Тельновы из деревни Верхний Челдак.",lx:14,ly:-12,anchor:"start"},
+ {id:"novosib",n:"Новосибирская область",sub:"",ll:[82.9,55.03],line:"dad",when:"1931–2007",people:["fedosia","alexandr_m","galina"],t:"С этими краями связана семья Марченко: Федосия и Александр Дмитриевич.",lx:0,ly:-18,anchor:"middle"},
+ {id:"tereshki",n:"Терешки",sub:"Полтавская область",ll:[34.62,49.57],line:"mom",when:"1918",people:["nikolay","evtikhiy","ustinya"],t:"Родина Николая Евтихиевича. Отсюда в ноябре 1939 года он ушёл в армию.",lx:12,ly:22,anchor:"start"},
+ {id:"moscow",n:"Москва",sub:"",ll:[37.62,55.75],line:"war",when:"1941–1942",people:["nikolay"],t:"Западный фронт. Медаль Николая «За оборону Москвы».",lx:12,ly:-8,anchor:"start"},
+ {id:"kharkov",n:"Харьков",sub:"река Лопань",ll:[36.23,50.0],line:"war",when:"август 1943",people:["nikolay"],t:"Рота Николая под огнём строит переправу через Лопань. Первый орден Красной Звезды.",lx:12,ly:-6,anchor:"start"},
+ {id:"zven",n:"Звенигородка",sub:"село Юрковка",ll:[30.97,49.08],line:"war",when:"март 1944",people:["zoya","nikolay"],t:"Зоя под огнём выносит раненых с поля боя. Медаль «За боевые заслуги».",lx:-12,ly:-8,anchor:"end"},
+ {id:"iasi",n:"Яссы",sub:"Румыния",ll:[27.59,47.16],line:"war",when:"август 1944",people:["nikolay"],t:"Рота Николая разминирует маршрут Яссы — Хуши. Орден Отечественной войны.",lx:-12,ly:16,anchor:"end"},
+ {id:"silesia",n:"Силезия",sub:"Лёвенберг",ll:[15.59,51.11],line:"war",when:"1945",people:["nikolay","zoya"],t:"28 тысяч мин за месяц, а в ночь на 8 мая 800 мин, снятых в последнюю ночь войны.",lx:0,ly:26,anchor:"middle"},
+ {id:"nikel",n:"Никель",sub:"Заполярье",ll:[30.22,69.41],line:"dad",when:"октябрь 1944",people:["prokopiy"],t:"Бой за высоту у посёлка Никель: Прокопий подавляет огневую точку. Медаль «За отвагу».",lx:14,ly:5,anchor:"start"},
+ {id:"chuk",n:"Чукотка",sub:"≈ 6 000 км на восток",offmap:true,line:"mom",when:"конец 1930-х",people:["zoya"],t:"В 13 лет Зоя одна уехала сюда к старшей сестре, учительнице. Научилась ездить на собачьих упряжках. Здесь её застала война.",lx:-14,ly:-16,anchor:"end"}
+];
+const ROUTES=[
+ {line:"mom",c:"#d8507a",pts:["kurgan","sandyk","magn"]},
+ {line:"mom",c:"#e77aa0",pts:["magn","chuk","sverd"],dash:"7 6"},
+ {line:"war",c:"#b8322a",pts:["sverd","moscow"]},
+ {line:"mom",c:"#d8507a",pts:["tereshki","moscow"]},
+ {line:"war",c:"#b8322a",pts:["moscow","kharkov","zven","iasi","silesia"]},
+ {line:"dad",c:"#3a62b8",pts:["omsk","nikel"]},
+ {line:"dad",c:"#3a62b8",pts:["novosib","omsk"]}
+];
+const LINECOL={mom:"#d8507a",dad:"#3a62b8",war:"#b8322a",both:"#8a4fb0"};
+let mapLayer="all";
+function mapInfo(pl){const box=document.getElementById("map-info");
+  if(!pl){box.innerHTML=`<div class="k">Карта рода</div><h3>Нажми на место</h3><p>Розовые линии — пути рода мамы, синие — рода папы, красные — фронтовые дороги. Огоньки бегут по маршрутам в ту сторону, куда шли люди.</p><p>В Омской области сходятся обе ветви.</p>`;return}
+  const kind=pl.line==="war"?"фронтовая дорога":pl.line==="dad"?"род папы":pl.line==="both"?"обе ветви":"род мамы";
+  box.innerHTML=`<div class="k">${kind}</div><h3>${pl.n}</h3>${pl.sub?`<div style="color:var(--muted-dark);font-style:italic">${pl.sub}</div>`:""}<div class="when">${pl.when}</div><p>${pl.t}</p><div class="chips">${pl.people.filter(k=>P[k]).map(k=>`<button type="button" class="chip" data-go="${k}">${P[k].s}</button>`).join("")}</div>`;
+  box.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))}
+function drawMap(){
+  if(!window.d3||!window.__world)return;const svg=d3.select("#map");svg.selectAll("*").remove();
+  const W=1000,H=600,pad=48;
+  const proj=d3.geoConicConformal().rotate([-50,0]).parallels([48,62]);
+  proj.fitExtent([[pad,pad],[W-120,H-pad]],{type:"MultiPoint",coordinates:PLACES.filter(p=>!p.offmap).map(p=>p.ll)});
+  const path=d3.geoPath(proj);
+  const defs=svg.append("defs");
+  const pat=defs.append("pattern").attr("id","parch").attr("patternUnits","userSpaceOnUse").attr("width",200).attr("height",200);
+  pat.append("rect").attr("width",200).attr("height",200).attr("fill","#efe0bd");
+  const R=rng(17);for(let i=0;i<140;i++)pat.append("circle").attr("cx",R()*200).attr("cy",R()*200).attr("r",R()*2.2+.4).attr("fill",R()<.5?"#e3cf9f":"#f6ead0").attr("opacity",.7);
+  const gl=defs.append("filter").attr("id","mglow").attr("filterUnits","userSpaceOnUse").attr("x",0).attr("y",0).attr("width",W).attr("height",H);gl.append("feGaussianBlur").attr("stdDeviation",3.5);
+  const sea=defs.append("radialGradient").attr("id","sea");sea.append("stop").attr("offset",0).attr("stop-color","#b7c9d6");sea.append("stop").attr("offset",1).attr("stop-color","#8ea6ba");
+  const gd=defs.append("linearGradient").attr("id","mgd").attr("x1",0).attr("y1",0).attr("x2",1).attr("y2",1);[["0","#fff0b0"],[".35","#f2b53a"],[".7","#9a6418"],["1","#ffd66b"]].forEach(([o,c])=>gd.append("stop").attr("offset",o).attr("stop-color",c));
+  svg.append("rect").attr("width",W).attr("height",H).attr("fill","url(#sea)");
+  svg.append("path").datum(d3.geoGraticule().step([10,10])()).attr("class","grat").attr("d",path);
+  const home=new Set(["RU","KZ","UA","BY"]);
+  // d3 expects clockwise outer rings; flip any shape that would otherwise cover the whole globe
+  if(!window.__worldFixed){window.__world.features.forEach(f=>{const g=f.geometry;if(!g)return;
+      const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+      polys.forEach(poly=>{if(d3.geoArea({type:"Polygon",coordinates:[poly[0]]})>2*Math.PI)poly.forEach(r=>r.reverse())})});window.__worldFixed=true}
+  svg.append("g").selectAll("path").data(window.__world.features.filter(f=>f.id!=="AQ")).join("path").attr("class",d=>"country"+(home.has(d.id)?" home":"")).attr("d",path);
+  [["РОССИЯ",[92,63]],["КАЗАХСТАН",[67,48.5]],["УКРАИНА",[31.5,48.6]],["ПОЛЬША",[19.5,52.6]],["РУМЫНИЯ",[24.5,45.6]]].forEach(([n,ll])=>{const xy=proj(ll);if(xy&&xy[0]>0&&xy[0]<W&&xy[1]>0&&xy[1]<H)svg.append("text").attr("class","clabel").attr("x",xy[0]).attr("y",xy[1]).attr("text-anchor","middle").attr("font-size",n==="РОССИЯ"?26:14).text(n)});
+  const XY={};PLACES.forEach(p=>{XY[p.id]=p.offmap?[W-62,proj([75,61])[1]]:proj(p.ll)});
+  const rg=svg.append("g");let k=0;
+  ROUTES.forEach(r=>{const pts=r.pts.map(id=>XY[id]);let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,bend=Math.min(60,len*.18);d+=` Q${(mx-dy/len*bend).toFixed(1)} ${(my+dx/len*bend).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
+    const g=rg.append("g").attr("data-line",r.line);
+    g.append("path").attr("class","route-glow").attr("d",d).attr("stroke",r.c).attr("stroke-width",9);
+    g.append("path").attr("class","route").attr("d",d).attr("stroke",r.c).attr("stroke-width",3.4).attr("pathLength",1).style("--d",(0.4+k*0.7)+"s");
+    if(r.dash)g.append("path").attr("d",d).attr("fill","none").attr("stroke","#fff6e0").attr("stroke-width",1.2).attr("stroke-dasharray",r.dash).attr("opacity",.8);
+    if(!reduce){const dot=g.append("circle").attr("r",4.2).attr("fill","#fff3c0").attr("stroke",r.c).attr("stroke-width",2).attr("opacity",0);
+      const begin=(2.2+k*0.7)+"s";
+      dot.append("animateMotion").attr("dur",(4+r.pts.length*1.6)+"s").attr("repeatCount","indefinite").attr("begin",begin).attr("path",d);
+      dot.append("set").attr("attributeName","opacity").attr("to",1).attr("begin",begin)}
+    k++});
+  const [cx,cy]=XY.chuk;svg.append("path").attr("data-line","mom").attr("d",`M${cx-30} ${cy} h44 m-11 -9 l11 9 l-11 9`).attr("fill","none").attr("stroke","#d8507a").attr("stroke-width",3).attr("stroke-linecap","round");
+  const pg=svg.append("g");
+  PLACES.forEach((p,i)=>{const [x,y]=XY[p.id],col=LINECOL[p.line];
+    const g=pg.append("g").attr("class","pin").attr("data-line",p.line).attr("tabindex",0).attr("role","button").attr("aria-label",p.n).style("--d",(0.6+i*0.12)+"s");
+    g.append("circle").attr("class","ring").attr("cx",x).attr("cy",y).attr("r",7).attr("stroke",col).style("animation-delay",(i*0.3)+"s");
+    const dot=g.append("g").attr("class","dot");
+    dot.append("circle").attr("cx",x).attr("cy",y).attr("r",9.5).attr("fill","url(#mgd)").attr("stroke","#5a3410").attr("stroke-width",1);
+    if(p.line==="both"){dot.append("path").attr("d",`M${x} ${y-5.8} A5.8 5.8 0 0 0 ${x} ${y+5.8}Z`).attr("fill",LINECOL.dad);dot.append("path").attr("d",`M${x} ${y-5.8} A5.8 5.8 0 0 1 ${x} ${y+5.8}Z`).attr("fill",LINECOL.mom)}
+    else dot.append("circle").attr("cx",x).attr("cy",y).attr("r",5.8).attr("fill",col);
+    g.append("text").attr("class","plabel").attr("x",x+p.lx).attr("y",y+p.ly).attr("text-anchor",p.anchor).attr("font-size",17).text(p.n);
+    g.append("text").attr("class","pyear").attr("x",x+p.lx).attr("y",y+p.ly+14).attr("text-anchor",p.anchor).attr("font-size",11).text(p.when);
+    const pick=()=>{pg.selectAll(".pin").classed("sel",false);g.classed("sel",true);mapInfo(p)};
+    g.on("click",pick).on("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
+  applyLayer();
+  const sc=document.getElementById("map-scroll");sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;
+}
+function applyLayer(){const show=l=>mapLayer==="all"||l===mapLayer||(l==="both"&&(mapLayer==="mom"||mapLayer==="dad"));
+  document.querySelectorAll("#map [data-line]").forEach(n=>n.classList.toggle("dim",!show(n.dataset.line)))}
+document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{mapLayer=b.dataset.layer;document.querySelectorAll("[data-layer]").forEach(x=>x.setAttribute("aria-pressed",x===b));applyLayer()}));
+mapInfo(null);
+window.drawMap=function(){drawMap();const m=document.getElementById("map");
+  if(reduce||!("IntersectionObserver" in window))return;m.classList.add("pre");
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();requestAnimationFrame(()=>m.classList.remove("pre"))}},{threshold:.25});io.observe(m)};
+if(window.__world)window.drawMap();
+
 drawTree();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawTree);
+</script>
+<script type="module">
+import world from "https://unpkg.com/@amcharts/amcharts4-geodata@4.1.28/worldLow.js";
+window.__world=world;if(window.drawMap)window.drawMap();
 </script>
