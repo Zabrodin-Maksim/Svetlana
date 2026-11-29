@@ -72,15 +72,20 @@ section{position:relative}
 .med{cursor:pointer}
 .med .face{transition:transform .25s ease;transform-box:fill-box;transform-origin:center}
 .med:hover .face,.med:focus-visible .face{transform:scale(1.18)}
-.thread{fill:none;stroke:#ffd36b;stroke-width:1.1;opacity:.85;filter:url(#threadglow)}
-.spark{fill:none;stroke:#fff6d0;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 60;animation:run 3.2s linear infinite;filter:url(#threadglow)}
-@keyframes run{to{stroke-dashoffset:-63}}
+.thread{fill:none;stroke:#ffd36b;stroke-width:2;opacity:.9;filter:url(#threadglow);stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-out var(--d,0s)}
+.spark{fill:none;stroke:#fff6d0;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:5 105;animation:run 3.4s linear infinite;filter:url(#threadglow);transition:opacity .6s ease calc(var(--d,0s) + .9s)}
+@keyframes run{to{stroke-dashoffset:-110}}
+#tree .med{transform-box:fill-box;transform-origin:center;transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.2,1.5,.4,1) var(--d,0s)}
+#tree.pre .med{opacity:0;transform:scale(.2)}
+#tree.pre .thread{stroke-dashoffset:1}
+#tree.pre .spark{opacity:0}
 .tree-hint{text-align:center;color:var(--ink-soft);font-size:.95rem;margin:14px auto 0;max-width:60ch}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:8px;font-size:.88rem;color:var(--ink-soft)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 
 /* dad's branch */
 .branch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px;align-items:center;margin-top:44px}
+.branch.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 .branch .round{border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 4px var(--gold),0 0 0 10px rgba(242,181,58,.2),0 30px 60px -20px #000}
 .branch .round img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:breathe 24s ease-in-out infinite alternate}
 .chips-gen{margin:0 0 14px}
@@ -154,6 +159,13 @@ section{position:relative}
 .tl .y{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;display:block}
 .tl .t{color:var(--ink-soft)}
 
+.tl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 46px}
+.tl-h{font-size:1.7rem;color:var(--ivory);margin:0 0 14px;padding-left:30px}
+.tl-join{text-align:center;max-width:600px;margin:4px auto 0}
+.tl-join svg{display:block;width:100%;height:auto}
+.tl-join .y{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1.1;margin-top:6px}
+.tl-join p{color:var(--ink-soft);margin:4px 0 0}
+
 /* ---- places ---- */
 .places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .place{border-radius:18px;padding:18px;background:rgba(23,28,77,.75);box-shadow:inset 0 0 0 1px rgba(242,181,58,.4);min-width:0}
@@ -219,6 +231,8 @@ section{position:relative}
 @media (max-width:900px){
   .letter-grid,.branch,.time,.scheme,.feats,.feat .cols{grid-template-columns:minmax(0,1fr)}
   .arch{max-width:420px;margin:0 auto}.branch .round{max-width:340px;margin:0 auto}
+  .branch.flip{grid-template-columns:minmax(0,1fr)}.branch.flip .round{order:-1}
+  .tl2{grid-template-columns:minmax(0,1fr)!important}
   .spiral{position:relative;top:auto;max-width:300px;margin:0 auto}
   .stories{grid-template-columns:minmax(0,1fr)}.story.wide{grid-column:auto}
   .places{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -257,14 +271,21 @@ section{position:relative}
 <section id="tree-section" aria-label="Родовое древо">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Древо жизни</div><h2 class="gold-text">Корни и ветви</h2><p>У ствола — Соня, Анжелика и Ева. Слева поднимается линия папы: Тельновы, Лаптевы, Марченко. Справа — линия мамы: Николаенко, Соколовы, Кузнецовы, Комаровы, Надточий. Нажми на медальон, чтобы узнать о человеке.</p></div>
-    <div class="tree-frame"><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 0 564 773" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
+    <div class="tree-frame"><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 70 1029 1230" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
     <p class="tree-hint">Золотые нити связывают детей и родителей. Чистые овалы — те, кого ещё предстоит найти.</p>
     <div class="legend"><span><i style="background:#2f8f5b"></i>подтверждено документами</span><span><i style="background:#e7a13a"></i>со слов семьи</span><span><i style="background:#b07ab0"></i>прочитано неуверенно</span></div>
 
+    <div class="branch flip">
+      <div>
+        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Первая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род мамы</h2><p style="margin:0 0 12px">Николаенко, Соколовы, Кузнецовы, Комаровы, Поповы, Надточий — правая сторона древа. От Полтавщины и Зауралья через Казахстан, Магнитку и Чукотку до Омска. Прадедушка Николай и прабабушка Зоя прошли войну в одном сапёрном батальоне. Самый ранний предок — Иван Саввич Комаров из села Кислого, около 1760 года.</p></div>
+        <div id="mom-branch"></div>
+      </div>
+      <div class="round"><img src="art/spiral.jpg" alt="Картина: женщина и спираль света у дерева"></div>
+    </div>
     <div class="branch">
       <div class="round"><img src="art/tree-of-life.jpg" alt="Картина: древо жизни, тянущееся к Земле и солнцу"></div>
       <div>
-        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Вторая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род папы</h2><p style="margin:0 0 12px">Тельновы, Лаптевы и Марченко — левая сторона древа. Прокопий Тельнов воевал в Заполярье и получил медаль «За отвагу». Андриан Лаптев прожил 85 лет. Дмитрий Марченко погиб на войне. Пустые таблички над ними ждут, пока найдутся их родители и деды.</p></div>
+        <div class="section-head" style="text-align:left;margin:0 0 16px"><div class="eyebrow">Вторая ветвь</div><h2 class="gold-text" style="font-size:clamp(2rem,4.5vw,3rem)">Род папы</h2><p style="margin:0 0 12px">Тельновы, Лаптевы и Марченко — левая сторона древа. Прокопий Тельнов воевал в Заполярье и получил медаль «За отвагу». Андриан Лаптев прожил 85 лет. Дмитрий Марченко погиб на войне. Дальше вглубь род папы ещё предстоит найти.</p></div>
         <div id="dad-branch"></div>
       </div>
     </div>
@@ -369,11 +390,16 @@ section{position:relative}
 <svg class="ornament" viewBox="0 0 220 22" aria-hidden="true"><path d="M0 11h86M134 11h86" stroke="#f2b53a" stroke-width="1.2" stroke-dasharray="0.1 6" stroke-linecap="round"/><path d="M110 3l5 8-5 8-5-8z" fill="#f2b53a"/><circle cx="96" cy="11" r="3" fill="#e2507f"/><circle cx="124" cy="11" r="3" fill="#e2507f"/></svg>
 
 <section id="timeline">
-  <div class="wrap time">
-    <div><div class="spiral"><img src="art/spiral.jpg" alt="Картина: женщина и спираль света у дерева"></div></div>
-    <div>
-      <div class="section-head" style="text-align:left;margin:0 0 18px"><div class="eyebrow">Спираль времени</div><h2 class="gold-text">Хронология</h2></div>
-      <ol class="tl" id="tl"></ol>
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Две нити времени</div><h2 class="gold-text">Хронология</h2><p>Две линии идут каждая своим путём и сходятся в одном: в рождении трёх дочерей.</p></div>
+    <div class="tl2">
+      <div><h3 class="tl-h">Линия мамы</h3><ol class="tl" id="tl-mom"></ol></div>
+      <div><h3 class="tl-h">Линия папы</h3><ol class="tl" id="tl-dad"></ol></div>
+    </div>
+    <div class="tl-join">
+      <svg viewBox="0 0 600 70" aria-hidden="true"><path d="M150 0 C150 45 300 25 300 66 M450 0 C450 45 300 25 300 66" fill="none" stroke="#f2b53a" stroke-width="3" stroke-dasharray="0.1 9" stroke-linecap="round"/></svg>
+      <div class="y gold-text">1999 · 2002 · 2015</div>
+      <p>Рождаются Соня, Анжелика и Ева. Две линии сплетаются в одну.</p>
     </div>
   </div>
 </section>
@@ -415,7 +441,7 @@ section{position:relative}
 
 <section id="album">
   <div class="wrap">
-    <div class="section-head"><div class="eyebrow">Семейный альбом</div><h2 class="gold-text">Лица</h2><p>Нажми на фото, чтобы рассмотреть. Подписи появятся, когда родные подскажут, кто на снимках.</p></div>
+    <div class="section-head"><div class="eyebrow">Семейный альбом</div><h2 class="gold-text">Лица</h2></div>
     <div class="album" id="album-grid"></div>
     <div class="section-head" style="margin-top:40px"><div class="eyebrow">Продолжение следует</div></div>
     <ul class="next">
@@ -426,7 +452,7 @@ section{position:relative}
   </div>
 </section>
 
-<div class="finale"><img src="art/heart.jpg" alt="" aria-hidden="true"><div class="sig">Пока помним — живы</div></div>
+<div class="finale"><img src="art/heart.jpg" alt="" aria-hidden="true"><div class="sig">В сердце всегда будет любовь и благодарность.<br>Спасибо за жизнь</div></div>
 </div>
 
 <div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title" id="card"></div></div>
@@ -514,78 +540,90 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   size();addEventListener("resize",size);requestAnimationFrame(frame)})();
 
 // ---------- the painted tree with the family's medallions ----------
-// centres of the painted oval plaques, measured on the 564×773 painting (in display px of a 1.5× copy → divided below)
-const OV_L=[[207,277],[265,293],[190,333],[263,347],[205,388],[283,387],[168,405],[228,435],[290,433],[132,473],[185,465],[247,479],[340,470],[382,478],[213,505],[165,530],[253,542],[322,515],[416,527],[180,582],[310,563],[343,575],[388,573],[226,612],[265,627],[316,630],[366,642],[198,698],[255,727],[223,778],[352,790]].map(([a,b])=>[a/1.5,b/1.5]);
-const OV_R=[[489,330],[570,392],[643,432],[690,474],[645,490],[577,505],[495,515],[437,595],[654,553],[592,582],[546,645],[478,637],[623,647],[700,664],[498,695],[593,718],[671,727],[730,730],[498,770],[543,766],[660,782],[624,805]].map(([a,b])=>[a/1.5,b/1.5]);
-// one row per generation from the daughters: papa's line on the left, mama's line on the right
-const POS={"evgeny":[215,482],"svetlana":[360,482],
-"gennadiy":[150,440],"galina":[250,440],"alexandr":[330,440],"raya":[430,440],
-"prokopiy":[110,398],"anna_l":[160,398],"alexandr_m":[222,398],"fedosia":[266,398],"nikolay":[312,398],"zoya":[358,398],"vasiliy_n":[420,398],"vera":[470,398],
-"fedor_t":[90,356],"andrian":[135,356],"dmitriy":[180,356],"vera_m":[220,356],"timofey":[260,356],"evtikhiy":[300,356],"ustinya":[337,356],"foma":[374,356],"tatyana":[411,356],"fedor_n":[448,356],"vasiliy_k":[485,356],"evdokiya":[522,356],
-"yakov":[250,314],"aleksey":[292,314],"fedora":[334,314],"nikolay_k":[376,314],"agafya":[418,314],"ivan_k":[476,314],"ilya":[518,314],
-"aleksandr_s":[215,272],"darya":[255,272],"fedor_p":[300,272],"ekaterina":[340,272],"kuzma":[400,272],"anna_f":[440,272],
-"mikhail":[400,230],"ivan_s":[375,190],"anna_t":[425,190]};
+// one row per generation from the daughters: papa's line on the left, mama's line on the right (coords on the 1029×1408 painting)
+const POS={"evgeny": [394, 930], "svetlana": [648, 930], "gennadiy": [280, 835], "galina": [455, 835], "alexandr": [595, 835], "raya": [770, 835], "prokopiy": [210, 740], "anna_l": [298, 740], "alexandr_m": [406, 740], "fedosia": [483, 740], "nikolay": [564, 740], "zoya": [644, 740], "vasiliy_n": [753, 740], "vera": [840, 740], "fedor_t": [175, 645], "andrian": [254, 645], "dmitriy": [333, 645], "vera_m": [403, 645], "timofey": [473, 645], "evtikhiy": [543, 645], "ustinya": [608, 645], "foma": [672, 645], "tatyana": [737, 645], "fedor_n": [802, 645], "vasiliy_k": [867, 645], "evdokiya": [931, 645], "yakov": [455, 550], "aleksey": [529, 550], "fedora": [602, 550], "nikolay_k": [676, 550], "agafya": [749, 550], "ivan_k": [851, 550], "ilya": [924, 550], "aleksandr_s": [394, 455], "darya": [464, 455], "fedor_p": [543, 455], "ekaterina": [613, 455], "kuzma": [718, 455], "anna_f": [788, 455], "mikhail": [718, 360], "ivan_s": [674, 270], "anna_t": [762, 270]};
+const PORTRAIT={svetlana:"photos/mama.jpg",zoya:"photos/face-zoya.jpg",nikolay:"photos/face-nikolay.jpg"};
+const ROOT=[520,1034];
 function drawTree(){
   const svg=document.getElementById("tree");svg.textContent="";
   const d=el("defs",{},svg);
-  const f=el("filter",{id:"threadglow",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:1.1,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
+  const f=el("filter",{id:"threadglow",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:1.8,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
+  const soft=el("filter",{id:"soft",x:"-20%",y:"-20%",width:"140%",height:"140%"},d);el("feGaussianBlur",{stdDeviation:40},soft);
   const iv=el("radialGradient",{id:"iv",cx:"40%",cy:"35%"},d);[["0","#fffdf5"],[".7","#f6ecd4"],["1","#dcc79a"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},iv));
   const gd=el("linearGradient",{id:"gd",x1:0,y1:0,x2:1,y2:1},d);[["0","#fff0b0"],[".35","#f2b53a"],[".7","#9a6418"],["1","#ffd66b"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},gd));
-  const cp=el("clipPath",{id:"rootclip"},d);el("circle",{cx:POS.svetlana[0],cy:POS.svetlana[1],r:17},cp);
-  el("image",{href:"art/tree.jpg",x:0,y:0,width:564,height:773},svg);
+  const mk=el("mask",{id:"growmask",maskUnits:"userSpaceOnUse",x:0,y:0,width:1029,height:1408},d);
+  el("rect",{x:0,y:0,width:1029,height:1408,fill:"#000"},mk);
+  const growc=el("circle",{cx:520,cy:1260,r:svg.classList.contains("pre")?0:2200,fill:"#fff",filter:"url(#soft)"},mk);
+  // sky first, then the painting grows out of the ground through the mask
+  el("rect",{x:0,y:0,width:1029,height:1408,fill:"#8fa3d2"},svg);
+  el("rect",{x:0,y:1235,width:1029,height:173,fill:"#2f2a25"},svg);
+  const art=el("g",{mask:"url(#growmask)"},svg);
+  el("image",{href:"art/tree2.jpg",x:0,y:0,width:1029,height:1408},art);
   // re-letter the banner
-  el("path",{id:"banner-path",d:"M150 108 Q 287 150 425 105",fill:"none",stroke:"#e9dfc6","stroke-width":17,"stroke-linecap":"round",opacity:.97},svg);
-  const bt=el("text",{"font-family":"Marck Script,cursive","font-size":15,fill:"#5a3416","text-anchor":"middle",dy:5},svg);const tp=el("textPath",{href:"#banner-path",startOffset:"50%"},bt);tp.textContent="Род Светланы · семь поколений";
-  // the trunk scroll becomes the list of daughters
-  el("rect",{x:268,y:506,width:40,height:196,rx:4,fill:"#ece3cc"},svg);
-  [["Соня","1999"],["Анжелика","2002"],["Ева","2015"]].forEach(([n,y],i)=>{const t=el("text",{x:288,y:572+i*40,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":n.length>5?8.4:10,fill:"#5a1a0e"},svg);t.textContent=n;const t2=el("text",{x:288,y:582+i*40,"text-anchor":"middle","font-family":"Lora,serif","font-size":5.5,fill:"#7a5a3c"},svg);t2.textContent=y});
-  // hand-placed tiers: one row per generation, papa's line on the left, mama's line on the right
-  const pos=Object.assign({kids:[287,528]},POS);
-  const order=Object.keys(POS).map(id=>[id,null,childOf(id)]);
-  const near=o=>Object.values(pos).some(q=>Math.abs(q[0]-o[0])<24&&Math.abs(q[1]-o[1])<18);
-  const used=new Set();[["L",OV_L],["R",OV_R]].forEach(([k,l])=>l.forEach((o,i)=>{if(near(o))used.add(k+i)}));
+  el("path",{id:"banner-path",d:"M262 172 Q 512 236 792 160",fill:"none",stroke:"#e7e0cd","stroke-width":38,"stroke-linecap":"round",opacity:.98},art);
+  const bt=el("text",{"font-family":"Marck Script,cursive","font-size":40,fill:"#4a2c12","text-anchor":"middle",dy:13},art);const tp=el("textPath",{href:"#banner-path",startOffset:"50%"},bt);tp.textContent="Наш род";
+  const pos=Object.assign({kids:ROOT},POS);
+  const order=Object.keys(POS).map(id=>[id,childOf(id)]);
+  const delay=id=>(1.4+genOf(id)*0.32).toFixed(2)+"s";
   // golden threads
   const th=el("g",{},svg);
-  for(const [id,,child] of order){if(!pos[id])continue;const a=pos[child],b=pos[id];const mx=(a[0]+b[0])/2+(b[0]-a[0])*.1,my=(a[1]+b[1])/2+8;
-    const dpath=`M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`;el("path",{d:dpath,class:"thread"},th);el("path",{d:dpath,class:"spark",style:`animation-delay:${(-Math.random()*3).toFixed(2)}s`},th)}
-  // blank out unused plaques (still to be found)
-  [OV_L,OV_R].forEach(list=>list.forEach(o=>el("ellipse",{cx:o[0],cy:o[1],rx:10.5,ry:13,fill:"#ece3cc",opacity:.96},svg)));
+  for(const [id,child] of order){const a=pos[child],b=pos[id];const mx=(a[0]+b[0])/2+(b[0]-a[0])*.1,my=(a[1]+b[1])/2+14;
+    const dpath=`M${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`;
+    el("path",{d:dpath,class:"thread",pathLength:1,style:`--d:${delay(id)}`},th);
+    el("path",{d:dpath,class:"spark",style:`--d:${delay(id)};animation-delay:${(-Math.random()*3).toFixed(2)}s`},th)}
   // medallions
   const mg=el("g",{},svg);
   const bind=(g,id)=>{g.addEventListener("click",()=>open(id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(id)}})};
-  for(const [id] of order){const o=pos[id];if(!o)continue;const p=P[id],st=ST[p.st||"fam"];
-    const g=el("g",{class:"med",tabindex:0,role:"button","aria-label":p.n},mg),face=el("g",{class:"face"},g);
-    if(id==="svetlana"){ // mama: her portrait in a golden ring
-      el("circle",{cx:o[0],cy:o[1],r:21,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.7},face);
-      el("image",{href:"photos/mama.jpg",x:o[0]-19,y:o[1]-17,width:38,height:38,"clip-path":"url(#rootclip)",preserveAspectRatio:"xMidYMid slice"},face);
-      el("circle",{cx:o[0],cy:o[1],r:17,fill:"none",stroke:"#fff3c0","stroke-width":.7,"stroke-dasharray":"0.1 2.2","stroke-linecap":"round"},face);
-      const lbl=el("text",{x:o[0],y:o[1]+29,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":9,fill:"#fff6d8",stroke:"#5a1a0e","stroke-width":2.2,"paint-order":"stroke"},face);lbl.textContent="Светлана";
+  for(const [id] of order){const o=pos[id];const p=P[id],st=ST[p.st||"fam"];
+    const g=el("g",{class:"med",tabindex:0,role:"button","aria-label":p.n,style:`--d:${delay(id)}`},mg),face=el("g",{class:"face"},g);
+    if(PORTRAIT[id]){ // a real face in a golden ring
+      const cid="clip-"+id;const c=el("clipPath",{id:cid},d);el("circle",{cx:o[0],cy:o[1],r:29},c);
+      el("circle",{cx:o[0],cy:o[1],r:36,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.2},face);
+      el("image",{href:PORTRAIT[id],x:o[0]-31,y:o[1]-31,width:62,height:62,"clip-path":`url(#${cid})`,preserveAspectRatio:"xMidYMid slice"},face);
+      el("circle",{cx:o[0],cy:o[1],r:29,fill:"none",stroke:"#fff3c0","stroke-width":1.2,"stroke-dasharray":"0.1 3.8","stroke-linecap":"round"},face);
+      if(id!=="svetlana")el("circle",{cx:o[0]+27,cy:o[1]-25,r:4.2,fill:st[2],stroke:"#fff","stroke-width":1},face);
+      const lbl=el("text",{x:o[0],y:o[1]+52,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":15,fill:"#fff6d8",stroke:"#4a1a0e","stroke-width":3.6,"paint-order":"stroke"},face);lbl.textContent=p.s;
       bind(g,id);continue}
-    el("ellipse",{cx:o[0],cy:o[1],rx:17.5,ry:12.5,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.55},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:15.5,ry:10.6,fill:"url(#iv)"},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:14,ry:9.3,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.5,"stroke-dasharray":"0.1 1.8","stroke-linecap":"round"},face);
-    el("circle",{cx:o[0]+13.5,cy:o[1]-8.5,r:2.2,fill:st[2],stroke:"#fff","stroke-width":.6},face);
-    const t=el("text",{x:o[0],y:o[1]+1.4,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?5.4:6.4,fill:"#4a1d0c"},face);t.textContent=p.s;
-    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+7,"text-anchor":"middle","font-family":"Lora,serif","font-size":3.7,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
+    el("ellipse",{cx:o[0],cy:o[1],rx:30.5,ry:21.8,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:27,ry:18.5,fill:"url(#iv)"},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:24.5,ry:16.3,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.9,"stroke-dasharray":"0.1 3.2","stroke-linecap":"round"},face);
+    el("circle",{cx:o[0]+23.6,cy:o[1]-14.9,r:3.8,fill:st[2],stroke:"#fff","stroke-width":1},face);
+    const t=el("text",{x:o[0],y:o[1]+2.4,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?9.5:11.2,fill:"#4a1d0c"},face);t.textContent=p.s;
+    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+12.4,"text-anchor":"middle","font-family":"Lora,serif","font-size":6.5,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
     bind(g,id)}
   // the root on the trunk: the daughters
-  const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Соня, Анжелика и Ева"},svg),rf=el("g",{class:"face"},rg);
-  el("circle",{cx:287,cy:528,r:24,fill:"url(#gd)",stroke:"#5a3410","stroke-width":.8},rf);
-  el("circle",{cx:287,cy:528,r:20,fill:"url(#iv)"},rf);
-  el("path",{d:"M287 536c-7-5-12-8.6-12-13.4a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 4.8-5 8.4-12 13.4z",fill:"#c22a2a",stroke:"#f2b53a","stroke-width":.8},rf);
+  const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Соня, Анжелика и Ева",style:"--d:1.1s"},svg),rf=el("g",{class:"face"},rg);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:50,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.4},rf);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:43,fill:"url(#iv)"},rf);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:39,fill:"none",stroke:"#d8507a","stroke-width":1,"stroke-dasharray":"0.1 3.6","stroke-linecap":"round"},rf);
+  ["Соня","Анжелика","Ева"].forEach((n,i)=>{const t=el("text",{x:ROOT[0],y:ROOT[1]-11+i*16,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":15,fill:"#5a1a0e"},rf);t.textContent=n});
+  el("path",{d:`M${ROOT[0]} ${ROOT[1]+38}c-6-4.4-10-7.4-10-11.4a5 5 0 0 1 10-1.6a5 5 0 0 1 10 1.6c0 4-4 7-10 11.4z`,fill:"#c22a2a"},rf);
   bind(rg,"kids");
   const sc=document.getElementById("tree-scroll");requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
+  return growc;
 }
+// grow the tree once it scrolls into view
+(function(){const svg=document.getElementById("tree");
+  if(reduce||!("IntersectionObserver" in window)){return}
+  svg.classList.add("pre");
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+    const c=document.querySelector("#growmask circle");const t0=performance.now(),dur=2600;
+    (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);c.setAttribute("r",(e*2200).toFixed(0));if(k<1)requestAnimationFrame(step)})(t0);
+    requestAnimationFrame(()=>svg.classList.remove("pre"));
+  },{threshold:.2});io.observe(svg)})();
 
 // ---------- dad's branch as medallion chips ----------
-(function(){const rows=[["Папа",["evgeny"]],["Бабушка и дедушка",["gennadiy","galina"]],["Прабабушки и прадедушки",["prokopiy","anna_l","alexandr_m","fedosia"]],["Прапрадеды",["fedor_t","andrian","dmitriy","vera_m","timofey"]]];
-  document.getElementById("dad-branch").innerHTML=rows.map(([t,ids])=>`<div class="chips-gen"><b>${t}</b><div class="chips">${ids.map(id=>{const p=P[id];const y=p.b?String(p.b).match(/\d{4}/):null;return`<button type="button" class="chip" data-go="${id}">${p.s}${y?`<small>${y[0]}</small>`:""}</button>`}).join("")}</div></div>`).join("");
-  document.querySelectorAll("#dad-branch [data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))})();
+function chips(target,rows){
+  document.getElementById(target).innerHTML=rows.map(([t,ids])=>`<div class="chips-gen"><b>${t}</b><div class="chips">${ids.map(id=>{const p=P[id];const y=p.b?String(p.b).match(/\d{4}/):null;return`<button type="button" class="chip" data-go="${id}">${p.s}${y?`<small>${y[0]}</small>`:""}</button>`}).join("")}</div></div>`).join("");
+  document.querySelectorAll(`#${target} [data-go]`).forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)))}
+chips("mom-branch",[["Мама",["svetlana"]],["Бабушка и дедушка",["alexandr","raya"]],["Прабабушки и прадедушки",["nikolay","zoya","vasiliy_n","vera"]],["Прапрадеды",["evtikhiy","ustinya","foma","tatyana","fedor_n","vasiliy_k","evdokiya"]],["И глубже, до 1760 года",["yakov","aleksey","fedora","nikolay_k","agafya","ivan_k","ilya","aleksandr_s","darya","fedor_p","ekaterina","kuzma","anna_f","mikhail","ivan_s","anna_t"]]]);
+chips("dad-branch",[["Папа",["evgeny"]],["Бабушка и дедушка",["gennadiy","galina"]],["Прабабушки и прадедушки",["prokopiy","anna_l","alexandr_m","fedosia"]],["Прапрадеды",["fedor_t","andrian","dmitriy","vera_m","timofey"]]]);
 
 // ---------- person card ----------
 function genOf(id){return(function w(f,n){if(f===id)return n;const p=P[f];if(!p)return -1;for(const k of[p.f,p.m]){if(k){const x=w(k,n+1);if(x>=0)return x}}return -1})("kids",0)}
 function sideOf(id){const inLine=(r)=>(function w(f){if(f===id)return true;const p=P[f];return !!p&&[p.f,p.m].some(k=>k&&w(k))})(r);return inLine("evgeny")?"линия папы":inLine("svetlana")?"линия мамы":""}
 function childOf(id){for(const k in P){if(P[k].f===id||P[k].m===id)return k}return null}
+const PERSON_PHOTOS={zoya:[1,2,3,4],nikolay:[5,6,7,8,9]};
 const veil=document.getElementById("veil"),card=document.getElementById("card");let lastFocus=null;
 function open(id){
   const p=P[id],g=genOf(id),st=ST[p.st||"fam"],rows=[];
@@ -593,12 +631,13 @@ function open(id){
   const rel=(k,l)=>k&&P[k]?`<button type="button" data-go="${k}">${l}: ${P[k].s}</button>`:"";const ch=childOf(id);
   card.innerHTML=`<button type="button" class="close" id="card-close">Закрыть</button>
     <div class="gen">${id==="kids"?"у ствола древа":[GEN[g]?GEN[g]+" дочерей":"",sideOf(id)].filter(Boolean).join(" · ")}</div><h3 id="card-title">${p.n}</h3>${p.alt?`<p class="alt">${p.alt}</p>`:""}
-    ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}${p.quote?`<p class="quote">${p.quote}</p>`:""}
+    ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}${PERSON_PHOTOS[id]?`<div class="docthumbs">${PERSON_PHOTOS[id].map(n=>`<button type="button" data-ph="${n}"><img src="photos/p${n}.jpg" alt="${p.s}, фото из семейного архива" style="object-position:50% 25%"></button>`).join("")}</div>`:""}${p.quote?`<p class="quote">${p.quote}</p>`:""}
     ${p.notes&&p.notes.length?`<ul>${p.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
     ${p.war?`<div class="war"><h4>Награды и подвиги</h4>${p.war.map(w=>`<p><b>${w[0]}</b>${w[1]?". "+w[1]:""} <a href="${w[2]}" target="_blank" rel="noopener">документ</a></p>`).join("")}${p.docnote?`<small>${p.docnote}</small>`:""}${DOCS.some(d=>d.who===id)?`<div class="docthumbs">${DOCS.map((d,i)=>d.who===id?`<button type="button" data-cdoc="${i}"><img src="docs/${d.f}.jpg" alt="${d.t}"><span>${d.d.split(" · ")[0]}</span></button>`:"").join("")}</div>`:""}</div>`:""}
     ${p.sib&&p.sib.length?`<p style="margin:12px 0 0"><span style="color:var(--muted-dark)">Братья и сёстры:</span> ${p.sib.join(", ")}</p>`:""}
     <span class="pill ${st[0]}">${st[1]}</span><div class="rel">${rel(p.f,"Отец")}${rel(p.m,"Мать")}${ch?rel(ch,"Ребёнок"):""}</div>`;
   card.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.go)));
+  card.querySelectorAll("[data-ph]").forEach(b=>b.addEventListener("click",()=>showImg(`photos/p${b.dataset.ph}.jpg`,p.s)));
   card.querySelectorAll("[data-cdoc]").forEach(b=>b.addEventListener("click",()=>{const d=DOCS[+b.dataset.cdoc];showImg(`docs/${d.f}.jpg`,d.t)}));
   document.getElementById("card-close").addEventListener("click",close);
   if(veil.hidden){lastFocus=document.activeElement;veil.hidden=false}card.scrollTop=0;document.getElementById("card-close").focus();
@@ -623,20 +662,28 @@ document.getElementById("docs-grid").innerHTML=DOCS.map((d,i)=>`<button type="bu
 document.querySelectorAll("[data-doc]").forEach(b=>b.addEventListener("click",()=>{const d=DOCS[+b.dataset.doc];showImg(`docs/${d.f}.jpg`,d.t)}));
 
 // ---------- timeline ----------
+const TL_DAD=[["1922","1 апреля рождается Прокопий Фёдорович Тельнов, деревня Верхний Челдак, Омская область."],["1924","21 сентября рождается Анна Андриановна Лаптева. Её мама рано умерла."],
+ ["1931","24 сентября рождается Федосия Тимофеевна, белоруска. Бедное детство без матери."],["1933","29 августа рождается Александр Дмитриевич Марченко, весельчак и любитель песен."],
+ ["1941–1945","Война. В октябре 1941 года в армию призывают Прокопия Тельнова. Отец маленького Александра, Дмитрий Марченко, уходит на фронт и погибает."],
+ ["20 октября 1944","Бой за высоту у посёлка Никель в Заполярье: Прокопий подавляет огневую точку из противотанкового ружья. Медаль «За отвагу»."],
+ ["1953","У Прокопия и Анны рождается сын Геннадий. Позже у него появятся сёстры и брат: Людмила, Миша, Валентина."],
+ ["1950-е","У Александра и Федосии Марченко рождаются Галина, Люда и Толик."],["1977","Рождается Евгений Геннадьевич Тельнов."]];
+document.getElementById("tl-dad").innerHTML=TL_DAD.map(([y,t])=>`<li><span class="y gold-text">${y}</span><span class="t">${t}</span></li>`).join("");
 const TL=[["1760","В селе Кислом рождается Иван Саввич Комаров, самый ранний известный предок."],["1797","Рождается его сын Михаил Иванович."],["1822","Рождается Кузьма Михайлович Комаров."],
  ["1850","В Закомалдине рождается Федора Попова, в 1851-м — Алексей Соколов, будущие родители Фомы."],["1865","В Кислом рождается Агафья Комарова, мать Татьяны."],
  ["1896","В селе Ольгино под Омском рождается Василий Иванович Кузнецов, отец бабушки Веры."],["1902","Январь: Фома Соколов и Татьяна Кузнецова венчаются."],
- ["1918","В Терешках на Полтавщине рождается Николай Евтихиевич."],["1922–24","Рождаются Прокопий Тельнов, Василий Надточий, Вера Кузнецова и Анна Лаптева."],
+ ["1918","В Терешках на Полтавщине рождается Николай Евтихиевич."],["1923–24","Рождаются Василий Надточий и Вера Кузнецова, родители бабушки Раи."],
  ["1925","10 марта в Сандыктау рождается Зоя."],["1930-е","Соколовы переезжают из Казахстана в Магнитогорск, Фома строит домну. В 13 лет Зоя уезжает одна на Чукотку к старшей сестре."],["1942","В сентябре семнадцатилетняя Зоя уходит в армию и становится санинструктором в батальоне Николая."],
- ["1943","Николай строит переправу через Лопань под Харьковом. Первый орден Красной Звезды."],["Март 1944","Под Звенигородкой Зоя под огнём выносит раненых с поля боя: медаль «За боевые заслуги»."],["1944","Яссы: орден Отечественной войны. Прокопий получает медаль «За отвагу» в Заполярье."],
- ["8 мая 1945","В последнюю ночь войны рота Николая снимает 800 мин."],["1972","Рождается Светлана."],["1999 · 2002 · 2015","Рождаются Соня, Анжелика и Ева."]];
-document.getElementById("tl").innerHTML=TL.map(([y,t])=>`<li><span class="y gold-text">${y}</span><span class="t">${t}</span></li>`).join("");
+ ["1943","Николай строит переправу через Лопань под Харьковом. Первый орден Красной Звезды."],["Март 1944","Под Звенигородкой Зоя под огнём выносит раненых с поля боя: медаль «За боевые заслуги»."],["1944","Яссы: Николай получает орден Отечественной войны. Вера всю войну работает на омском заводе имени Баранова."],
+ ["8 мая 1945","В последнюю ночь войны рота Николая снимает 800 мин."],["1972","Рождается Светлана."]];
+document.getElementById("tl-mom").innerHTML=TL.map(([y,t])=>`<li><span class="y gold-text">${y}</span><span class="t">${t}</span></li>`).join("");
 
 // ---------- album ----------
+const PHOTO_CAP={1:"Прабабушка Зоя",2:"Прабабушка Зоя",3:"Прабабушка Зоя",4:"Прабабушка Зоя",5:"Прадедушка Коля",6:"Прадедушка Коля",7:"Прадедушка Коля",8:"Прадедушка Коля",9:"Прадедушка Коля"};
 const lb=document.getElementById("lb"),lbImg=document.getElementById("lb-img");
 (function(){const g=document.getElementById("album-grid");
-  for(let i=1;i<=19;i++){const b=document.createElement("button");b.type="button";b.innerHTML=`<img src="photos/p${i}.jpg" alt="Фото из семейного архива № ${i}" loading="lazy"><span>№ ${i}</span>`;
-    b.addEventListener("click",()=>{lbImg.src=`photos/p${i}.jpg`;lbImg.alt=`Фото № ${i}`;lb.hidden=false;document.getElementById("lb-close").focus()});g.appendChild(b)}
+  for(let i=1;i<=19;i++){const cap=PHOTO_CAP[i]||"";const b=document.createElement("button");b.type="button";b.innerHTML=`<img src="photos/p${i}.jpg" alt="${cap||"Фото из семейного архива"}" loading="lazy">${cap?`<span>${cap}</span>`:""}`;
+    b.addEventListener("click",()=>{lbImg.src=`photos/p${i}.jpg`;lbImg.alt=cap||"Фото из семейного архива";lb.hidden=false;document.getElementById("lb-close").focus()});g.appendChild(b)}
   document.getElementById("lb-close").addEventListener("click",()=>{lb.hidden=true;lb.classList.remove("zoom")});
   lb.addEventListener("click",e=>{if(e.target===lb){lb.hidden=true;lb.classList.remove("zoom")}});
   lbImg.addEventListener("click",()=>lb.classList.toggle("zoom"))})();
