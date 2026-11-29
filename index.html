@@ -28,7 +28,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
 /* ---- hero: sequin rainbow painting with mom's portrait in the heart ---- */
 .hero{position:relative;height:clamp(560px,86vh,880px);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
 /* the sunburst sits at 54% of the painting: widen it by 10% and shift left so that point lands on the page centre */
-.hero .art{position:absolute;top:0;left:-9.4%;width:110%;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
+.hero .art{position:absolute;top:0;left:-9.4%;width:110%;max-width:none;height:100%;object-fit:cover;object-position:54% 52%;transform-origin:54% 52%;animation:breathe 26s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.09)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,48,.15) 0%,rgba(13,16,48,0) 30%,rgba(13,16,48,0) 60%,rgba(13,16,48,.92) 94%,var(--velvet))}
 #glitter{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -67,6 +67,12 @@ section{position:relative}
 /* ---- painted tree ---- */
 .tree-frame{position:relative;max-width:980px;margin:0 auto;border-radius:10px;padding:14px;
   background:linear-gradient(135deg,#f7d57a,#a8691d 25%,#f3cd6c 50%,#94591a 75%,#f0c868);box-shadow:0 40px 90px -30px #000}
+.vines{position:absolute;left:-22px;top:-22px;width:calc(100% + 44px);height:calc(100% + 44px);pointer-events:none;overflow:visible;z-index:3}
+.vine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vleaf,.vflower{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,1.6,.4,1) var(--d,0s),opacity .4s ease var(--d,0s)}
+.vines.pre .vleaf,.vines.pre .vflower{transform:scale(0);opacity:0}
+.vflower{animation:bloom 6s ease-in-out infinite;animation-delay:var(--b,0s)}
+@keyframes bloom{50%{filter:brightness(1.25) drop-shadow(0 0 4px rgba(255,214,120,.8))}}
 .tree-frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(80,40,5,.6);border-radius:6px;pointer-events:none}
 .tree-scroll{overflow-x:auto;overflow-y:hidden;border-radius:4px;-webkit-overflow-scrolling:touch;background:#8ea0cc}
 #tree{display:block;width:100%;min-width:760px;height:auto}
@@ -272,7 +278,7 @@ section{position:relative}
 <section id="tree-section" aria-label="Родовое древо">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Древо жизни</div><h2 class="gold-text">Корни и ветви</h2><p>У ствола — Соня, Анжелика и Ева. Слева поднимается линия папы: Тельновы, Лаптевы, Марченко. Справа — линия мамы: Николаенко, Соколовы, Кузнецовы, Комаровы, Надточий. Нажми на медальон, чтобы узнать о человеке.</p></div>
-    <div class="tree-frame"><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 70 1029 1230" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
+    <div class="tree-frame" id="tree-frame"><svg class="vines" id="vines" aria-hidden="true"></svg><div class="tree-scroll" id="tree-scroll"><svg id="tree" viewBox="0 70 1029 1230" role="img" aria-label="Старинное родовое древо с медальонами предков"></svg></div></div>
     <p class="tree-hint">Золотые нити связывают детей и родителей. Чистые овалы — те, кого ещё предстоит найти.</p>
     <div class="legend"><span><i style="background:#2f8f5b"></i>подтверждено документами</span><span><i style="background:#e7a13a"></i>со слов семьи</span><span><i style="background:#b07ab0"></i>прочитано неуверенно</span></div>
 
@@ -542,13 +548,13 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- the painted tree with the family's medallions ----------
 // one row per generation from the daughters: papa's line on the left, mama's line on the right (coords on the 1029×1408 painting)
-const POS={"evgeny": [394, 930], "svetlana": [648, 930], "gennadiy": [280, 835], "galina": [455, 835], "alexandr": [595, 835], "raya": [770, 835], "prokopiy": [210, 740], "anna_l": [298, 740], "alexandr_m": [406, 740], "fedosia": [483, 740], "nikolay": [564, 740], "zoya": [644, 740], "vasiliy_n": [753, 740], "vera": [840, 740], "fedor_t": [175, 645], "andrian": [254, 645], "dmitriy": [333, 645], "vera_m": [403, 645], "timofey": [473, 645], "evtikhiy": [543, 645], "ustinya": [608, 645], "foma": [672, 645], "tatyana": [737, 645], "fedor_n": [802, 645], "vasiliy_k": [867, 645], "evdokiya": [931, 645], "yakov": [455, 550], "aleksey": [529, 550], "fedora": [602, 550], "nikolay_k": [676, 550], "agafya": [749, 550], "ivan_k": [851, 550], "ilya": [924, 550], "aleksandr_s": [394, 455], "darya": [464, 455], "fedor_p": [543, 455], "ekaterina": [613, 455], "kuzma": [718, 455], "anna_f": [788, 455], "mikhail": [718, 360], "ivan_s": [674, 270], "anna_t": [762, 270]};
+const POS={"evgeny": [310, 950], "svetlana": [738, 950], "gennadiy": [203, 858], "galina": [418, 858], "alexandr": [632, 858], "raya": [845, 858], "prokopiy": [150, 755], "anna_l": [257, 755], "alexandr_m": [364, 755], "fedosia": [471, 755], "nikolay": [578, 755], "zoya": [685, 755], "vasiliy_n": [792, 755], "vera": [899, 755], "fedor_t": [110, 612], "andrian": [186, 678], "dmitriy": [261, 612], "vera_m": [336, 678], "timofey": [412, 612], "evtikhiy": [488, 678], "ustinya": [563, 612], "foma": [638, 678], "tatyana": [714, 612], "fedor_n": [790, 678], "vasiliy_k": [865, 612], "evdokiya": [940, 678], "yakov": [430, 545], "aleksey": [520, 545], "fedora": [610, 545], "nikolay_k": [700, 545], "agafya": [790, 545], "ivan_k": [880, 545], "ilya": [965, 545], "aleksandr_s": [360, 450], "darya": [450, 450], "fedor_p": [560, 450], "ekaterina": [650, 450], "kuzma": [760, 450], "anna_f": [850, 450], "mikhail": [730, 355], "ivan_s": [670, 268], "anna_t": [770, 268]};
 const PORTRAIT={svetlana:"photos/mama.jpg",zoya:"photos/face-zoya.jpg",nikolay:"photos/face-nikolay.jpg"};
-const ROOT=[520,1034];
+const ROOT=[520,1052];
 function drawTree(){
   const svg=document.getElementById("tree");svg.textContent="";
   const d=el("defs",{},svg);
-  const f=el("filter",{id:"threadglow",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);el("feGaussianBlur",{stdDeviation:1.8,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
+  const f=el("filter",{id:"threadglow",filterUnits:"userSpaceOnUse",x:0,y:0,width:1029,height:1408},d);el("feGaussianBlur",{stdDeviation:2.2,result:"b"},f);const m=el("feMerge",{},f);el("feMergeNode",{in:"b"},m);el("feMergeNode",{in:"SourceGraphic"},m);
   const soft=el("filter",{id:"soft",x:"-20%",y:"-20%",width:"140%",height:"140%"},d);el("feGaussianBlur",{stdDeviation:40},soft);
   const iv=el("radialGradient",{id:"iv",cx:"40%",cy:"35%"},d);[["0","#fffdf5"],[".7","#f6ecd4"],["1","#dcc79a"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},iv));
   const gd=el("linearGradient",{id:"gd",x1:0,y1:0,x2:1,y2:1},d);[["0","#fff0b0"],[".35","#f2b53a"],[".7","#9a6418"],["1","#ffd66b"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},gd));
@@ -561,8 +567,11 @@ function drawTree(){
   const art=el("g",{mask:"url(#growmask)"},svg);
   el("image",{href:"art/tree2.jpg",x:0,y:0,width:1029,height:1408},art);
   // re-letter the banner
-  el("path",{id:"banner-path",d:"M262 172 Q 512 236 792 160",fill:"none",stroke:"#e7e0cd","stroke-width":38,"stroke-linecap":"round",opacity:.98},art);
-  const bt=el("text",{"font-family":"Marck Script,cursive","font-size":40,fill:"#4a2c12","text-anchor":"middle",dy:13},art);const tp=el("textPath",{href:"#banner-path",startOffset:"50%"},bt);tp.textContent="Наш род";
+  const rib=el("linearGradient",{id:"rib",x1:0,y1:0,x2:0,y2:1},d);[["0","#f7f0dc"],[".45","#efe4c6"],["1","#d9c79f"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},rib));
+  el("path",{d:"M185 106 Q505 197 874 102 L852 148 Q515 338 203 152 Z",fill:"url(#rib)",stroke:"#5c4630","stroke-width":2,"stroke-linejoin":"round"},art);
+  el("path",{d:"M196 112 Q505 205 864 108",fill:"none",stroke:"#fffaf0","stroke-width":2,opacity:.7},art);
+  el("path",{id:"banner-path",d:"M215 130 Q510 268 860 125",fill:"none"},art);
+  const bt=el("text",{"font-family":"Marck Script,cursive","font-size":48,fill:"#4a2c12","text-anchor":"middle",dy:16},art);const tp=el("textPath",{href:"#banner-path",startOffset:"50%"},bt);tp.textContent="Наш род";
   const pos=Object.assign({kids:ROOT},POS);
   const order=Object.keys(POS).map(id=>[id,childOf(id)]);
   const delay=id=>(1.4+genOf(id)*0.32).toFixed(2)+"s";
@@ -578,36 +587,66 @@ function drawTree(){
   for(const [id] of order){const o=pos[id];const p=P[id],st=ST[p.st||"fam"];
     const g=el("g",{class:"med",tabindex:0,role:"button","aria-label":p.n,style:`--d:${delay(id)}`},mg),face=el("g",{class:"face"},g);
     if(PORTRAIT[id]){ // a real face in a golden ring
-      const cid="clip-"+id;const c=el("clipPath",{id:cid},d);el("circle",{cx:o[0],cy:o[1],r:29},c);
-      el("circle",{cx:o[0],cy:o[1],r:36,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.2},face);
-      el("image",{href:PORTRAIT[id],x:o[0]-31,y:o[1]-31,width:62,height:62,"clip-path":`url(#${cid})`,preserveAspectRatio:"xMidYMid slice"},face);
-      el("circle",{cx:o[0],cy:o[1],r:29,fill:"none",stroke:"#fff3c0","stroke-width":1.2,"stroke-dasharray":"0.1 3.8","stroke-linecap":"round"},face);
-      if(id!=="svetlana")el("circle",{cx:o[0]+27,cy:o[1]-25,r:4.2,fill:st[2],stroke:"#fff","stroke-width":1},face);
-      const lbl=el("text",{x:o[0],y:o[1]+52,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":15,fill:"#fff6d8",stroke:"#4a1a0e","stroke-width":3.6,"paint-order":"stroke"},face);lbl.textContent=p.s;
+      const cid="clip-"+id;const c=el("clipPath",{id:cid},d);el("circle",{cx:o[0],cy:o[1],r:33},c);
+      el("circle",{cx:o[0],cy:o[1],r:41,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.4},face);
+      el("image",{href:PORTRAIT[id],x:o[0]-35,y:o[1]-35,width:70,height:70,"clip-path":`url(#${cid})`,preserveAspectRatio:"xMidYMid slice"},face);
+      el("circle",{cx:o[0],cy:o[1],r:33,fill:"none",stroke:"#fff3c0","stroke-width":1.4,"stroke-dasharray":"0.1 4.2","stroke-linecap":"round"},face);
+      if(id!=="svetlana")el("circle",{cx:o[0]+31,cy:o[1]-28,r:5,fill:st[2],stroke:"#fff","stroke-width":1},face);
+      const lbl=el("text",{x:o[0],y:o[1]+60,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":19,fill:"#fff6d8",stroke:"#4a1a0e","stroke-width":4.2,"paint-order":"stroke"},face);lbl.textContent=p.s;
       bind(g,id);continue}
-    el("ellipse",{cx:o[0],cy:o[1],rx:30.5,ry:21.8,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:27,ry:18.5,fill:"url(#iv)"},face);
-    el("ellipse",{cx:o[0],cy:o[1],rx:24.5,ry:16.3,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":.9,"stroke-dasharray":"0.1 3.2","stroke-linecap":"round"},face);
-    el("circle",{cx:o[0]+23.6,cy:o[1]-14.9,r:3.8,fill:st[2],stroke:"#fff","stroke-width":1},face);
-    const t=el("text",{x:o[0],y:o[1]+2.4,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?9.5:11.2,fill:"#4a1d0c"},face);t.textContent=p.s;
-    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+12.4,"text-anchor":"middle","font-family":"Lora,serif","font-size":6.5,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
+    el("ellipse",{cx:o[0],cy:o[1],rx:40,ry:28,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.2},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:35.5,ry:24.3,fill:"url(#iv)"},face);
+    el("ellipse",{cx:o[0],cy:o[1],rx:32,ry:21.4,fill:"none",stroke:p.sex==="f"?"#d8507a":"#3a62b8","stroke-width":1.1,"stroke-dasharray":"0.1 3.8","stroke-linecap":"round"},face);
+    el("circle",{cx:o[0]+31,cy:o[1]-19.5,r:4.8,fill:st[2],stroke:"#fff","stroke-width":1},face);
+    const t=el("text",{x:o[0],y:o[1]+3,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":p.s.length>8?15:18,fill:"#4a1d0c"},face);t.textContent=p.s;
+    const yr=(p.b?String(p.b).match(/\d{4}/):null);if(yr){const y=el("text",{x:o[0],y:o[1]+16.5,"text-anchor":"middle","font-family":"Lora,serif","font-size":10,fill:"#7a5a3c"},face);y.textContent=yr[0]+(p.d&&String(p.d).match(/\d{4}/)?"–"+String(p.d).match(/\d{4}/)[0]:"")}
     bind(g,id)}
   // the root on the trunk: the daughters
   const rg=el("g",{class:"med",tabindex:0,role:"button","aria-label":"Соня, Анжелика и Ева",style:"--d:1.1s"},svg),rf=el("g",{class:"face"},rg);
-  el("circle",{cx:ROOT[0],cy:ROOT[1],r:50,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.4},rf);
-  el("circle",{cx:ROOT[0],cy:ROOT[1],r:43,fill:"url(#iv)"},rf);
-  el("circle",{cx:ROOT[0],cy:ROOT[1],r:39,fill:"none",stroke:"#d8507a","stroke-width":1,"stroke-dasharray":"0.1 3.6","stroke-linecap":"round"},rf);
-  ["Соня","Анжелика","Ева"].forEach((n,i)=>{const t=el("text",{x:ROOT[0],y:ROOT[1]-11+i*16,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":15,fill:"#5a1a0e"},rf);t.textContent=n});
-  el("path",{d:`M${ROOT[0]} ${ROOT[1]+38}c-6-4.4-10-7.4-10-11.4a5 5 0 0 1 10-1.6a5 5 0 0 1 10 1.6c0 4-4 7-10 11.4z`,fill:"#c22a2a"},rf);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:60,fill:"url(#gd)",stroke:"#5a3410","stroke-width":1.4},rf);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:52,fill:"url(#iv)"},rf);
+  el("circle",{cx:ROOT[0],cy:ROOT[1],r:48,fill:"none",stroke:"#d8507a","stroke-width":1,"stroke-dasharray":"0.1 3.6","stroke-linecap":"round"},rf);
+  ["Соня","Анжелика","Ева"].forEach((n,i)=>{const t=el("text",{x:ROOT[0],y:ROOT[1]-14+i*19,"text-anchor":"middle","font-family":"Marck Script,cursive","font-size":18,fill:"#5a1a0e"},rf);t.textContent=n});
+  el("path",{d:`M${ROOT[0]} ${ROOT[1]+46}c-6-4.4-10-7.4-10-11.4a5 5 0 0 1 10-1.6a5 5 0 0 1 10 1.6c0 4-4 7-10 11.4z`,fill:"#c22a2a"},rf);
   bind(rg,"kids");
   const sc=document.getElementById("tree-scroll");requestAnimationFrame(()=>{sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2});
   return growc;
 }
+// ---------- a vine that climbs around the gilded frame ----------
+function drawVines(animate){
+  const v=document.getElementById("vines"),fr=document.getElementById("tree-frame");if(!v||!fr)return;
+  v.textContent="";const W=fr.offsetWidth+44,H=fr.offsetHeight+44;v.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const R=rng(5),o=22,mid=W/2;
+  // route: from the bottom centre round each side up to the top centre
+  const route=dir=>{const x0=dir<0?o:W-o;return[[mid,H-o],[x0,H-o],[x0,o],[mid,o]]};
+  const sample=(pts,step)=>{const out=[];for(let i=0;i<pts.length-1;i++){const [a,b]=[pts[i],pts[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const n=Math.max(1,Math.round(L/step));
+      for(let j=0;j<n;j++){const t=j/n;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(b[0]-a[0])/L,(b[1]-a[1])/L])}}out.push([...pts[pts.length-1],0,0]);return out};
+  const leafCols=["#2f7a45","#3f9a5b","#6fb86a","#1f5e38","#8cc276"];
+  [-1,1].forEach((dir,si)=>{
+    const pts=sample(route(dir),14);let d="",acc=0;const marks=[];
+    pts.forEach((p,i)=>{const w=Math.sin(i*.42+si)*7;const x=p[0]-p[3]*w,y=p[1]+p[2]*w;d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+      if(i){const q=pts[i-1];acc+=Math.hypot(p[0]-q[0],p[1]-q[1])}marks.push([x,y,acc,p[2],p[3]])});
+    const total=acc;
+    const vine=el("path",{d,class:"vine",stroke:"#4a3a1c","stroke-width":4.2},v);
+    const vine2=el("path",{d,class:"vine",stroke:"#7aa25a","stroke-width":1.8,opacity:.8},v);
+    [vine,vine2].forEach(pth=>{pth.style.strokeDasharray=total;pth.style.strokeDashoffset=animate?total:0;pth.style.transition="stroke-dashoffset 4.2s cubic-bezier(.4,.1,.3,1) .3s"});
+    marks.forEach((m,i)=>{if(i<2||i%3)return;const side=(i/3)%2?1:-1;const delay=(.3+4.2*m[2]/total).toFixed(2)+"s";
+      const ang=Math.atan2(m[3],m[4])*57.3+side*55+(R()-.5)*30,len=11+R()*8,x=m[0]+(-m[4])*side*4,y=m[1]+m[3]*side*4;
+      if(i%27===0){const fl=el("g",{class:"vflower",style:`--d:${delay};--b:${(R()*6).toFixed(1)}s`},v);
+        for(let k=0;k<5;k++){const a=k/5*6.283;el("ellipse",{cx:x+Math.cos(a)*5.5,cy:y+Math.sin(a)*5.5,rx:5,ry:3.2,transform:`rotate(${a*57.3} ${x+Math.cos(a)*5.5} ${y+Math.sin(a)*5.5})`,fill:k%2?"#e2507f":"#f07aa0"},fl)}
+        el("circle",{cx:x,cy:y,r:3.2,fill:"#f2b53a"},fl);return}
+      el("ellipse",{class:"vleaf",cx:x,cy:y,rx:len/2,ry:len/4.4,transform:`rotate(${ang.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`,fill:leafCols[Math.floor(R()*leafCols.length)],stroke:"#173d24","stroke-width":.6,style:`--d:${delay}`},v)});
+  });
+  if(animate)v.classList.add("pre");
+}
 // grow the tree once it scrolls into view
 (function(){const svg=document.getElementById("tree");
-  if(reduce||!("IntersectionObserver" in window)){return}
+  if(reduce||!("IntersectionObserver" in window)){requestAnimationFrame(()=>drawVines(false));addEventListener("resize",()=>drawVines(false));return}
   svg.classList.add("pre");
-  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+  let grown=false;requestAnimationFrame(()=>drawVines(true));
+  addEventListener("resize",()=>{drawVines(!grown);if(grown){}});
+  const startVines=()=>{const v=document.getElementById("vines");v.querySelectorAll(".vine").forEach(p=>p.style.strokeDashoffset=0);v.classList.remove("pre")};
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();grown=true;requestAnimationFrame(startVines);
     const c=document.querySelector("#growmask circle");const t0=performance.now(),dur=2600;
     (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);c.setAttribute("r",(e*2200).toFixed(0));if(k<1)requestAnimationFrame(step)})(t0);
     requestAnimationFrame(()=>svg.classList.remove("pre"));
